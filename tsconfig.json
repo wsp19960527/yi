@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@ziweidoushu/*": ["packages/ziweidoushu/src/*"],
+      // "@utils/*": ["packages/utils/src/*"]
+    }
+  }
+}

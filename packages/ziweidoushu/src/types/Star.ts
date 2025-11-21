@@ -1,0 +1,26 @@
+
+/** 星曜 */
+export interface Star {
+  /** 星名 */
+  name: string;
+  /** 星耀类型（主星 | 吉星 | 煞星 | 杂耀 | 桃花星 | 解神 | 禄存 | 天马） */
+  type: StarType;
+  /** 作用范围（本命盘 | 大限盘 | 流年盘） */
+  scope: Scope;
+  /** 星耀亮度，若没有亮度数据则此字段为`空字符串`或者 `undefined` */
+  brightness?: Brightness;
+  /** 四化，若未产生四化则此字段为 `undefined` */
+  mutagen?: Mutagen;
+};
+
+/** 星耀类型：星耀类型（主星 | 吉星 | 煞星 | 杂耀 | 桃花星 | 解神 | 禄存 | 天马）  */
+export type StarType = 'zhuxing' | 'jixing' | 'shaxing' | 'zayao' | 'taohua' | 'jieshen' | 'lucun' | 'tianma';
+
+/** 作用范围：本命盘 | 大限盘 | 流年盘 | 流月盘 | 流日盘 | 流时盘 */
+
+export type Scope = 'origin' | 'daxian' | 'liuYear' | 'liuMonth' | 'liuDay' | 'liuHour';
+/** 星耀亮度: 庙旺利陷 */
+export type Brightness = 'miao' | 'wang' | 'li' | 'xian';
+
+/** 四化：四化（禄、权、科、忌） */
+export type Mutagen = 'lu' | 'quan' | 'ke' | 'ji';
