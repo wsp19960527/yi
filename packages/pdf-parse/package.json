@@ -1,0 +1,22 @@
+{
+  "name": "pdf-parse",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.11.0",
+  "dependencies": {
+    "@opendocsg/pdf2md": "^0.2.2",
+    "docx": "^9.5.1",
+    "fs-extra": "^11.3.2",
+    "pdf-parse": "^2.4.5",
+    "pdf2pic": "^3.2.0",
+    "tesseract.js": "^6.0.1"
+  }
+}

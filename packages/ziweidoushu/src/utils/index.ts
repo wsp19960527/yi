@@ -5,7 +5,7 @@ import { TIAN_GAN, DI_ZI } from './contants'
  * @returns 年干
  */
 export function niangan(year: number) {
-  let index = (year - 3) % 10
+  let index = (year - 4) % 10
   if (index < 0) {
     return TIAN_GAN[index + 10]
   }
@@ -18,29 +18,26 @@ export function niangan(year: number) {
  * @returns 月干
  */
 export function yuegan(year: number, month: number) {
-  let tiangan = niangan(year)
-  let index = TIAN_GAN.findIndex((g) => g === tiangan)
-  let result = ''
-  switch (index % 5) {
+  const yearStem = niangan(year)
+  const yearStemIndex = TIAN_GAN.findIndex((g) => g === yearStem)
+  let baseStem: string
+  switch (yearStemIndex % 5) {
     case 0:
-      result = '丙'
+      baseStem = '丙'
       break
     case 1:
-      result = '戊'
+      baseStem = '戊'
       break
     case 2:
-      result = '庚'
+      baseStem = '庚'
       break
     case 3:
-      result = '壬'
+      baseStem = '壬'
       break
-    case 4:
-      result = '甲'
-      break
+    default:
+      baseStem = '甲'
   }
-  console.log('index:', index, result)
-  return `${result}${DI_ZI[month - 1]}月`
+  const baseIndex = TIAN_GAN.indexOf(baseStem)
+  const monthStem = TIAN_GAN[(baseIndex + (month - 1)) % 10]
+  return `${monthStem}${DI_ZI[month - 1]}月`
 }
-
-
-yuegan(2024, 5)

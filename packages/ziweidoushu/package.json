@@ -12,5 +12,8 @@
   },
   "dependencies": {
     "lunar-javascript": "^1.7.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
   }
 }

@@ -1,0 +1,692 @@
+{
+  "timestamp": "2025-12-05T03:48:06.892Z",
+  "totalStars": 14,
+  "starsWithProperties": 14,
+  "typeDistribution": {
+    "zhuxing": 14
+  },
+  "wuxingDistribution": {
+    "戊土": 3,
+    "乙木": 1,
+    "丙火": 1,
+    "辛金": 1,
+    "壬水": 2,
+    "丁火": 1,
+    "癸水": 3,
+    "甲木": 1,
+    "庚金": 1
+  },
+  "yinyangDistribution": {
+    "阴": 7,
+    "阳": 7
+  },
+  "functionCategories": {
+    "帝王之星，主宰命运": 1,
+    "智慧之星，主谋划": 1,
+    "光明之星，主贵气": 1,
+    "财帛之星，主财富": 1,
+    "福寿之星，主享受": 1,
+    "次桃花星，主复杂": 1,
+    "库府之星，主积蓄": 1,
+    "富星，主财富": 1,
+    "欲望之星，主桃花": 1,
+    "暗星，主口舌": 1,
+    "印星，主辅助": 1,
+    "荫星，主庇护": 1,
+    "权星，主肃杀": 1,
+    "耗星，主破坏": 1
+  },
+  "commonTraits": {
+    "有权威": 3,
+    "稳重": 3,
+    "热情": 2,
+    "缺乏柔情": 2,
+    "容易冲突": 2,
+    "果断": 2,
+    "依赖性强": 2,
+    "有原则": 2,
+    "有魅力": 2,
+    "稳重可靠": 2,
+    "缺乏变通": 2,
+    "过于稳重": 2,
+    "可靠": 2,
+    "敏感": 2,
+    "有欲望": 2,
+    "善于表达": 2,
+    "有洞察力": 2,
+    "过于保守": 2,
+    "有冲劲": 2
+  },
+  "stars": [
+    {
+      "name": "紫微",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "戊土",
+        "yinyang": "阴",
+        "huaqi": "尊贵",
+        "function": "帝王之星，主宰命运",
+        "representative": "皇帝、领导者",
+        "corresponding": "权力、地位",
+        "advantages": [
+          "尊贵威严",
+          "领导能力强",
+          "有权威"
+        ],
+        "disadvantages": [
+          "孤傲自负",
+          "好大喜功",
+          "独断专行"
+        ],
+        "personality": [
+          "稳重",
+          "威严",
+          "有领导力"
+        ],
+        "career": [
+          "政治",
+          "管理",
+          "领导岗位"
+        ],
+        "health": [
+          "脾胃问题",
+          "消化系统"
+        ],
+        "relationships": [
+          "需要尊重",
+          "权威型关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "天机",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "乙木",
+        "yinyang": "阴",
+        "huaqi": "智慧",
+        "function": "智慧之星，主谋划",
+        "representative": "谋士、军师",
+        "corresponding": "智慧、计谋",
+        "advantages": [
+          "聪明机智",
+          "善于谋划",
+          "反应灵敏"
+        ],
+        "disadvantages": [
+          "多疑善变",
+          "计谋过多",
+          "不够稳重"
+        ],
+        "personality": [
+          "机智",
+          "灵活",
+          "善于思考"
+        ],
+        "career": [
+          "策划",
+          "咨询",
+          "技术行业"
+        ],
+        "health": [
+          "神经系统",
+          "肝胆问题"
+        ],
+        "relationships": [
+          "需要智力交流",
+          "朋友型关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "太阳",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "丙火",
+        "yinyang": "阳",
+        "huaqi": "光明",
+        "function": "光明之星，主贵气",
+        "representative": "父亲、贵人",
+        "corresponding": "光明、温暖",
+        "advantages": [
+          "光明磊落",
+          "热情大方",
+          "有贵人运"
+        ],
+        "disadvantages": [
+          "过于直率",
+          "容易暴露",
+          "缺乏含蓄"
+        ],
+        "personality": [
+          "热情",
+          "开朗",
+          "正直"
+        ],
+        "career": [
+          "教育",
+          "公益",
+          "照明行业"
+        ],
+        "health": [
+          "心脏",
+          "眼睛"
+        ],
+        "relationships": [
+          "温暖热情",
+          "父亲般的关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "武曲",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "辛金",
+        "yinyang": "阴",
+        "huaqi": "财富",
+        "function": "财帛之星，主财富",
+        "representative": "武将、商人",
+        "corresponding": "财富、武力",
+        "advantages": [
+          "刚毅果断",
+          "善于理财",
+          "有执行力"
+        ],
+        "disadvantages": [
+          "过于刚硬",
+          "缺乏柔情",
+          "容易冲突"
+        ],
+        "personality": [
+          "刚强",
+          "果断",
+          "实际"
+        ],
+        "career": [
+          "金融",
+          "军事",
+          "体育"
+        ],
+        "health": [
+          "呼吸系统",
+          "金属伤害"
+        ],
+        "relationships": [
+          "需要实际行动",
+          "务实型关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "天同",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "壬水",
+        "yinyang": "阳",
+        "huaqi": "福气",
+        "function": "福寿之星，主享受",
+        "representative": "儿童、福星",
+        "corresponding": "福气、享受",
+        "advantages": [
+          "温和善良",
+          "有福气",
+          "人缘好"
+        ],
+        "disadvantages": [
+          "懒散享受",
+          "缺乏进取",
+          "依赖性强"
+        ],
+        "personality": [
+          "温和",
+          "善良",
+          "乐观"
+        ],
+        "career": [
+          "娱乐",
+          "餐饮",
+          "服务行业"
+        ],
+        "health": [
+          "肾脏",
+          "泌尿系统"
+        ],
+        "relationships": [
+          "和谐愉快",
+          "享受型关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "廉贞",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "丁火",
+        "yinyang": "阴",
+        "huaqi": "囚禁",
+        "function": "次桃花星，主复杂",
+        "representative": "囚犯、复杂人物",
+        "corresponding": "复杂关系",
+        "advantages": [
+          "有原则",
+          "不屈不挠",
+          "有魅力"
+        ],
+        "disadvantages": [
+          "复杂矛盾",
+          "容易纠结",
+          "感情困扰"
+        ],
+        "personality": [
+          "复杂",
+          "有原则",
+          "有魅力"
+        ],
+        "career": [
+          "法律",
+          "监察",
+          "复杂行业"
+        ],
+        "health": [
+          "心脏",
+          "血液循环"
+        ],
+        "relationships": [
+          "复杂多变",
+          "需要处理"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "天府",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "戊土",
+        "yinyang": "阳",
+        "huaqi": "库府",
+        "function": "库府之星，主积蓄",
+        "representative": "仓库管理员",
+        "corresponding": "积蓄、收藏",
+        "advantages": [
+          "稳重可靠",
+          "善于积蓄",
+          "有包容力"
+        ],
+        "disadvantages": [
+          "保守固执",
+          "缺乏变通",
+          "过于稳重"
+        ],
+        "personality": [
+          "稳重",
+          "可靠",
+          "保守"
+        ],
+        "career": [
+          "仓储",
+          "金融",
+          "保守行业"
+        ],
+        "health": [
+          "脾胃",
+          "消化系统"
+        ],
+        "relationships": [
+          "稳定可靠",
+          "长久型关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "太阴",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "癸水",
+        "yinyang": "阴",
+        "huaqi": "富",
+        "function": "富星，主财富",
+        "representative": "母亲、女性",
+        "corresponding": "财富、阴柔",
+        "advantages": [
+          "温柔细腻",
+          "有财富",
+          "有艺术感"
+        ],
+        "disadvantages": [
+          "过于阴柔",
+          "缺乏果断",
+          "容易忧郁"
+        ],
+        "personality": [
+          "温柔",
+          "细腻",
+          "敏感"
+        ],
+        "career": [
+          "艺术",
+          "财务",
+          "女性行业"
+        ],
+        "health": [
+          "妇科",
+          "肾脏"
+        ],
+        "relationships": [
+          "温柔细腻",
+          "母亲般的关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "贪狼",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "甲木",
+        "yinyang": "阳",
+        "huaqi": "欲望",
+        "function": "欲望之星，主桃花",
+        "representative": "狼、欲望强的人",
+        "corresponding": "欲望、桃花",
+        "advantages": [
+          "有欲望",
+          "有动力",
+          "有桃花运"
+        ],
+        "disadvantages": [
+          "贪心不足",
+          "欲望过强",
+          "容易堕落"
+        ],
+        "personality": [
+          "热情",
+          "有欲望",
+          "善变"
+        ],
+        "career": [
+          "销售",
+          "娱乐",
+          "欲望行业"
+        ],
+        "health": [
+          "肝胆",
+          "欲望相关"
+        ],
+        "relationships": [
+          "充满欲望",
+          "桃花关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "巨门",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "癸水",
+        "yinyang": "阴",
+        "huaqi": "暗",
+        "function": "暗星，主口舌",
+        "representative": "门、口舌之人",
+        "corresponding": "口舌、是非",
+        "advantages": [
+          "口才好",
+          "善于表达",
+          "有洞察力"
+        ],
+        "disadvantages": [
+          "口舌是非",
+          "容易误会",
+          "沟通问题"
+        ],
+        "personality": [
+          "善于表达",
+          "有洞察力",
+          "敏感"
+        ],
+        "career": [
+          "沟通",
+          "教育",
+          "口才行业"
+        ],
+        "health": [
+          "口腔",
+          "喉咙"
+        ],
+        "relationships": [
+          "需要沟通",
+          "容易有误会"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "天相",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "壬水",
+        "yinyang": "阳",
+        "huaqi": "印",
+        "function": "印星，主辅助",
+        "representative": "宰相、辅助者",
+        "corresponding": "印章、辅助",
+        "advantages": [
+          "公正无私",
+          "善于辅助",
+          "有责任感"
+        ],
+        "disadvantages": [
+          "过于保守",
+          "缺乏主见",
+          "依赖性强"
+        ],
+        "personality": [
+          "公正",
+          "负责",
+          "辅助型"
+        ],
+        "career": [
+          "行政",
+          "辅助",
+          "文书工作"
+        ],
+        "health": [
+          "皮肤",
+          "印章相关"
+        ],
+        "relationships": [
+          "辅助支持",
+          "可靠型关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "天梁",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "戊土",
+        "yinyang": "阳",
+        "huaqi": "荫",
+        "function": "荫星，主庇护",
+        "representative": "梁柱、庇护者",
+        "corresponding": "庇护、支持",
+        "advantages": [
+          "有庇护",
+          "有支持",
+          "稳重可靠"
+        ],
+        "disadvantages": [
+          "过于保守",
+          "缺乏变通",
+          "过于稳重"
+        ],
+        "personality": [
+          "稳重",
+          "可靠",
+          "庇护型"
+        ],
+        "career": [
+          "建筑",
+          "支持",
+          "稳定行业"
+        ],
+        "health": [
+          "骨骼",
+          "支撑系统"
+        ],
+        "relationships": [
+          "庇护支持",
+          "稳定型关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "七杀",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "庚金",
+        "yinyang": "阳",
+        "huaqi": "权",
+        "function": "权星，主肃杀",
+        "representative": "杀手、权威者",
+        "corresponding": "权力、肃杀",
+        "advantages": [
+          "果断决绝",
+          "有权威",
+          "执行力强"
+        ],
+        "disadvantages": [
+          "过于严厉",
+          "缺乏柔情",
+          "容易冲突"
+        ],
+        "personality": [
+          "果断",
+          "严厉",
+          "有权威"
+        ],
+        "career": [
+          "军事",
+          "执法",
+          "权威行业"
+        ],
+        "health": [
+          "金属伤害",
+          "肃杀相关"
+        ],
+        "relationships": [
+          "权威严肃",
+          "需要尊重"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    },
+    {
+      "name": "破军",
+      "type": "zhuxing",
+      "properties": {
+        "wuxing": "癸水",
+        "yinyang": "阴",
+        "huaqi": "耗",
+        "function": "耗星，主破坏",
+        "representative": "破坏者、先锋",
+        "corresponding": "破坏、变革",
+        "advantages": [
+          "勇于变革",
+          "有冲劲",
+          "不守旧"
+        ],
+        "disadvantages": [
+          "破坏性强",
+          "缺乏稳定",
+          "容易失败"
+        ],
+        "personality": [
+          "冲动",
+          "变革",
+          "有冲劲"
+        ],
+        "career": [
+          "改革",
+          "创新",
+          "破坏性行业"
+        ],
+        "health": [
+          "破坏相关",
+          "变革相关"
+        ],
+        "relationships": [
+          "充满变革",
+          "不稳定关系"
+        ],
+        "wealth": [],
+        "brightnessDetails": {},
+        "mutagenEffects": {},
+        "combinations": [],
+        "schoolDifferences": []
+      }
+    }
+  ]
+}
