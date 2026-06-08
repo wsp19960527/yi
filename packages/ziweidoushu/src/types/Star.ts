@@ -76,7 +76,7 @@ export type StarType = 'zhuxing' | 'jixing' | 'shaxing' | 'zayao' | 'taohua' | '
 
 export type Scope = 'origin' | 'daxian' | 'liuYear' | 'liuMonth' | 'liuDay' | 'liuHour';
 /** 星耀亮度: 庙旺利陷 */
-export type Brightness = 'miao' | 'wang' | 'li' | 'xian';
+export type Brightness = 'miao' | 'wang' | 'li' | 'xian' | 'ji';
 
 /** 四化：四化（禄、权、科、忌） */
 export type Mutagen = 'lu' | 'quan' | 'ke' | 'ji';

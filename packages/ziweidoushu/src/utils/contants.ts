@@ -1,3 +1,5 @@
+import { Branch } from "@ziweidoushu/types"
+
 /** 宫位 */
 export const PALACE = ['命宫', '兄弟', '夫妻', '子女', '财帛', '疾厄', '迁移', '仆役', '官禄', '田宅', '福德', '父母']
 
@@ -20,3 +22,5 @@ export const wuhudun = `
 `
 /** 地支 */
 export const DI_ZI = ['寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥', '子', '丑']
+export const HOUR_ORDER: Branch[] = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥']
+

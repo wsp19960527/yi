@@ -11,8 +11,6 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'node:url';
-import { PDFParse as pdf } from 'pdf-parse'; // pdf-parse (PDF 解析)
-import { Document, Packer, Paragraph, TextRun, ImageRun } from 'docx'; // docx (生成 Word)
 import pdf2md from '@opendocsg/pdf2md'
 
 const __filename = fileURLToPath(import.meta.url);
@@ -63,6 +61,8 @@ async function pdfToMarkdown(pdfPath, outputPath) {
   try {
     const pdfBuffer = await fs.promises.readFile(pdfPath);
     const text = await pdf2md(pdfBuffer); // 一定要 await
+    console.log(text);
+    // return
     await fs.promises.writeFile(outputPath, text, 'utf8');
     console.log('转换完成:', outputPath);
   } catch (error) {

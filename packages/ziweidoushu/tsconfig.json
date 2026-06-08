@@ -14,5 +14,5 @@
     "types": ["vitest", "node"],
     "skipLibCheck": true
   },
-  "include": ["src"]
+  "include": ["src", "src/test"]
 }
