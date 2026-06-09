@@ -4,29 +4,43 @@
  * 参考：《紫微斗数全书》
  */
 
+import type { Gender, Stem } from '../types';
 import { BOSHI_12 } from '../data/constants';
-import { fixIndex } from '../utils';
+import { fixIndex, getHeavenlyStemIndex } from '../utils';
 
 /**
  * 获取博士十二神排列
  * 
  * 排法规则：
- * 1. 从禄存宫位起，顺行排列博士十二神
- * 2. 博士 -> 力士 -> 青龙 -> 小耗 -> 将军 -> 奏书
- *    -> 飞廉 -> 喜神 -> 病符 -> 大耗 -> 伏兵 -> 官府
+ * 1. 从禄存宫位起
+ * 2. 阳男阴女顺行，阴男阳女逆行
+ * 3. 博士 -> 力士 -> 青龙 -> … -> 官府
  * 
  * @param lucunIndex 禄存宫位索引（从寅宫开始，寅=0）
+ * @param gender 性别
+ * @param yearStem 年干（定阴阳）
  * @returns 各宫的博士十二神（从寅宫开始）
  */
-export function getBoShi12(lucunIndex: number): string[] {
+export function getBoShi12(
+  lucunIndex: number,
+  gender: Gender,
+  yearStem: Stem
+): string[] {
+  const yearYinYang = getHeavenlyStemIndex(yearStem) % 2 === 0 ? '阳' : '阴';
+  const isForward =
+    (gender === '男' && yearYinYang === '阳') ||
+    (gender === '女' && yearYinYang === '阴');
+
   const result: string[] = new Array(12).fill('');
-  
+
   for (let i = 0; i < 12; i++) {
     const boShiName = BOSHI_12[i];
-    const palaceIndex = fixIndex(lucunIndex + i);
+    const palaceIndex = isForward
+      ? fixIndex(lucunIndex + i)
+      : fixIndex(lucunIndex - i);
     result[palaceIndex] = boShiName;
   }
-  
+
   return result;
 }
 
@@ -91,8 +105,13 @@ export function getSuiQian12(yearBranchIndex: number): string[] {
  * @param lucunIndex 禄存宫位索引
  * @returns 博士十二神名称
  */
-export function getBoShiAtPalace(palaceIndex: number, lucunIndex: number): string {
-  const boShi12 = getBoShi12(lucunIndex);
+export function getBoShiAtPalace(
+  palaceIndex: number,
+  lucunIndex: number,
+  gender: Gender,
+  yearStem: Stem
+): string {
+  const boShi12 = getBoShi12(lucunIndex, gender, yearStem);
   return boShi12[palaceIndex];
 }
 
@@ -103,7 +122,12 @@ export function getBoShiAtPalace(palaceIndex: number, lucunIndex: number): strin
  * @param lucunIndex 禄存宫位索引
  * @returns 宫位索引，未找到返回-1
  */
-export function findPalaceByBoShi(name: string, lucunIndex: number): number {
-  const boShi12 = getBoShi12(lucunIndex);
+export function findPalaceByBoShi(
+  name: string,
+  lucunIndex: number,
+  gender: Gender,
+  yearStem: Stem
+): number {
+  const boShi12 = getBoShi12(lucunIndex, gender, yearStem);
   return boShi12.indexOf(name);
 }

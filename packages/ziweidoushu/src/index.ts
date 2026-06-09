@@ -18,11 +18,11 @@ import type {
   Star,
   StemBranch,
   LunarDate,
-  ChartOptions,
   Brightness,
   Stem,
   Branch
 } from './types';
+import type { ChartOptions } from './core/chart-options';
 import {
   FiveElementsClass,
   MUTAGEN_TABLE,
@@ -32,6 +32,7 @@ import {
   fixIndex,
   getHeavenlyStemByIndex,
   getHeavenlyStemIndex,
+  getEarthlyBranchIndex,
   getZodiac,
   getSign,
   getMutagen,
@@ -45,15 +46,20 @@ import {
   getFiveElementsClass,
   getFiveElementsName,
   getPalaceNames,
-  getHoroscope
+  getHoroscope,
+  getMinorLimitStartIndex,
+  getMinorLimitAges,
+  getMinorLimitPalaceForAge
 } from './core/palace';
 import {
   getAllStarPositions,
   getMajorStar,
-  getStartIndex
+  getStartIndex,
+  getLuYangTuoMaIndex
 } from './core/star-location';
 import { getChangSheng12 } from './core/changsheng';
 import { getBoShi12 } from './core/boshi';
+import { getBrightnessByPalaceIndex } from './core/brightness';
 
 // 导出类型
 export type {
@@ -63,7 +69,6 @@ export type {
   Star,
   StemBranch,
   LunarDate,
-  ChartOptions,
   YinYang,
   WuXing,
   Stem,
@@ -77,6 +82,21 @@ export type {
   Horoscope,
   SchoolConfig
 } from './types';
+
+export type {
+  ChartOptions,
+  ResolvedChartOptions,
+  YearDivide,
+  DayDivide,
+  LeapMonthRule,
+  ChangshengDivide
+} from './core/chart-options';
+
+export {
+  DEFAULT_CHART_OPTIONS,
+  IZTRO_CHART_OPTIONS,
+  resolveChartOptions
+} from './core/chart-options';
 
 // 导出常量
 export {
@@ -106,6 +126,14 @@ export {
   getSoul,
   getBody
 } from './utils';
+export {
+  getYearBranchFromYear,
+  getYearStemBranchFromYear,
+  validateLunarYmd,
+  validateSolarYmd,
+  resolveBirthDate
+} from './utils/lunar';
+export type { BirthCalendar } from './utils/lunar';
 
 // 导出核心算法
 export {
@@ -115,7 +143,10 @@ export {
   getFiveElementsClass,
   getFiveElementsName,
   getPalaceNames,
-  getHoroscope
+  getHoroscope,
+  getMinorLimitStartIndex,
+  getMinorLimitAges,
+  getMinorLimitPalaceForAge
 } from './core/palace';
 
 export {
@@ -134,6 +165,11 @@ export {
 
 export { getChangSheng12 } from './core/changsheng';
 export { getBoShi12 } from './core/boshi';
+export {
+  getBrightness,
+  getBrightnessByPalaceIndex,
+  getBrightnessLabel
+} from './core/brightness';
 
 /**
  * 计算命盘
@@ -194,47 +230,41 @@ export function computeChart(birth: BirthInfo, options: ChartOptions = {}): Char
   const fiveElements = getFiveElementsClass(soulStem, soulBranch);
   const fiveElementsName = getFiveElementsName(fiveElements);
   
-  // 6. 获取大限
-  const { decadals, ages } = getHoroscope({
+  // 6. 获取大限与小限
+  const { decadals } = getHoroscope({
     soulIndex,
     fiveElements,
     yearStem: yearStemBranch.stem,
     gender: birth.gender
   });
-  
-  // 7. 获取星曜位置
+  const minorLimitAges = getMinorLimitAges({
+    yearBranch: yearStemBranch.branch,
+    gender: birth.gender
+  });
+
+  // 7. 获取星曜位置（时系星按时辰地支，早子/晚子均为子时序 0）
+  const birthHourIndex = getEarthlyBranchIndex(hourStemBranch.branch);
   const starPositions = getAllStarPositions({
     lunarDay,
     lunarMonth,
     fiveElements,
     yearStem: yearStemBranch.stem,
     yearBranch: yearStemBranch.branch,
-    timeIndex: getHourIndex(birth.date.getHours()),
+    timeIndex: birthHourIndex,
     soulIndex,
     bodyIndex,
     gender: birth.gender
   });
-  
-  // 8. 获取长生十二神
-  const yearStemYinYang = getHeavenlyStemIndex(yearStemBranch.stem) % 2 === 0 ? '阳' : '阴';
-  const changsheng12 = getChangSheng12(fiveElements, birth.gender, yearStemYinYang);
-  
-  // 9. 获取博士十二神（从禄存位置起）
-  // 禄存位置需要根据年干确定
-  let lucunIndex = 0;
-  switch (yearStemBranch.stem) {
-    case '甲': lucunIndex = fixIndex(0); break;  // 寅
-    case '乙': lucunIndex = fixIndex(1); break;  // 卯
-    case '丙':
-    case '戊': lucunIndex = fixIndex(3); break;  // 巳
-    case '丁':
-    case '己': lucunIndex = fixIndex(4); break;  // 午
-    case '庚': lucunIndex = fixIndex(6); break;  // 申
-    case '辛': lucunIndex = fixIndex(7); break;  // 酉
-    case '壬': lucunIndex = fixIndex(9); break;  // 亥
-    case '癸': lucunIndex = fixIndex(10); break; // 子
-  }
-  const boshi12 = getBoShi12(lucunIndex);
+
+  // 8. 获取长生十二神（男顺女逆）
+  const changsheng12 = getChangSheng12(fiveElements, birth.gender);
+
+  // 9. 获取博士十二神（禄存起，阳男阴女顺、阴男阳女逆）
+  const { luIndex: lucunIndex } = getLuYangTuoMaIndex(
+    yearStemBranch.stem,
+    yearStemBranch.branch
+  );
+  const boshi12 = getBoShi12(lucunIndex, birth.gender, yearStemBranch.stem);
   
   // 10. 构建宫位
   const palaceNames = getPalaceNames(soulIndex);
@@ -259,7 +289,7 @@ export function computeChart(birth: BirthInfo, options: ChartOptions = {}): Char
         name,
         type: starType,
         scope: 'origin',
-        brightness: getBrightness(name, palaceNames[i]),
+        brightness: getBrightnessByPalaceIndex(name, i),
         mutagen: getMutagen(name, yearStemBranch.stem)
       };
       
@@ -286,7 +316,7 @@ export function computeChart(birth: BirthInfo, options: ChartOptions = {}): Char
       changsheng12: changsheng12[i],
       boshi12: boshi12[i],
       decadal: decadals[i] || undefined,
-      ages: ages[i],
+      ages: minorLimitAges[i],
       isSoulPalace: i === soulIndex,
       isBodyPalace: i === bodyIndex
     };
@@ -321,17 +351,6 @@ export function computeChart(birth: BirthInfo, options: ChartOptions = {}): Char
 }
 
 /**
- * 获取时辰索引
- * @param hour 小时（0-23）
- * @returns 时辰索引（0-12）
- */
-function getHourIndex(hour: number): number {
-  if (hour === 0) return 0;      // 早子时
-  if (hour === 23) return 12;    // 晚子时
-  return Math.floor((hour + 1) / 2); // 丑时=1, 寅时=2, ...
-}
-
-/**
  * 获取星曜类型
  * @param name 星曜名称
  * @returns 类型
@@ -345,40 +364,6 @@ function getStarType(name: string): Star['type'] {
   if (name === '禄存') return 'lucun';
   if (name === '天马') return 'tianma';
   return 'adjective';
-}
-
-/**
- * 获取星曜亮度
- * @param starName 星曜名称
- * @param palaceName 宫位名称
- * @returns 亮度
- */
-function getBrightness(starName: string, palaceName: string): Brightness | undefined {
-  const brightnessMap: Record<string, Record<string, Brightness>> = {
-    '紫微': { '命宫': 'miao', '官禄宫': 'wang', '福德宫': 'wang' },
-    '天机': { '命宫': 'wang', '迁移宫': 'wang', '兄弟宫': 'li' },
-    '太阳': { '官禄宫': 'miao', '迁移宫': 'wang', '夫妻宫': 'li' },
-    '武曲': { '财帛宫': 'miao', '官禄宫': 'wang', '田宅宫': 'li' },
-    '天同': { '福德宫': 'miao', '子女宫': 'wang' },
-    '廉贞': { '官禄宫': 'wang', '迁移宫': 'li', '夫妻宫': 'ji' },
-    '天府': { '田宅宫': 'miao', '福德宫': 'wang' },
-    '太阴': { '田宅宫': 'miao', '夫妻宫': 'wang', '子女宫': 'wang' },
-    '贪狼': { '迁移宫': 'wang', '仆役宫': 'wang' },
-    '巨门': { '夫妻宫': 'li', '迁移宫': 'li', '官禄宫': 'ji' },
-    '天相': { '官禄宫': 'miao', '仆役宫': 'wang' },
-    '天梁': { '福德宫': 'miao', '父母宫': 'wang' },
-    '七杀': { '迁移宫': 'li', '官禄宫': 'li' },
-    '破军': { '迁移宫': 'xian', '财帛宫': 'li', '田宅宫': 'ji' },
-    '左辅': { '命宫': 'wang', '官禄宫': 'wang', '福德宫': 'miao' },
-    '右弼': { '命宫': 'wang', '田宅宫': 'wang', '福德宫': 'miao' },
-    '天魁': { '命宫': 'miao', '官禄宫': 'wang' },
-    '天钺': { '福德宫': 'miao', '夫妻宫': 'wang' },
-    '文昌': { '命宫': 'wang', '官禄宫': 'miao' },
-    '文曲': { '夫妻宫': 'miao', '田宅宫': 'wang' },
-    '禄存': { '命宫': 'miao', '财帛宫': 'miao' }
-  };
-  
-  return brightnessMap[starName]?.[palaceName];
 }
 
 // 默认导出

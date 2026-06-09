@@ -1,239 +1,361 @@
 <template>
   <div class="chart-input">
-    <!-- 日期类型 -->
+    <h2 class="panel-title">出生信息</h2>
+
     <div class="form-row">
-      <label class="form-label">
-        <span class="required">*</span>
+      <span class="form-label" id="date-type-label">
+        <span class="required" aria-hidden="true">*</span>
         日期类型
-      </label>
-      <div class="type-toggle">
-        <button 
-          class="toggle-btn" 
+      </span>
+      <div class="type-toggle" role="group" aria-labelledby="date-type-label">
+        <button
+          type="button"
+          class="toggle-btn"
           :class="{ active: dateType === 'solar' }"
+          :aria-pressed="dateType === 'solar'"
           @click="dateType = 'solar'"
-        >阳历</button>
-        <button 
-          class="toggle-btn" 
+        >
+          阳历
+        </button>
+        <button
+          type="button"
+          class="toggle-btn"
           :class="{ active: dateType === 'lunar' }"
+          :aria-pressed="dateType === 'lunar'"
           @click="dateType = 'lunar'"
-        >农历</button>
+        >
+          农历
+        </button>
       </div>
+      <p v-if="dateType === 'lunar'" class="field-hint">输入农历年月日，格式 YYYYMMDD</p>
     </div>
-    
-    <!-- 生日 -->
-    <div class="form-row">
-      <label class="form-label">
-        <span class="required">*</span>
-        生日
-        <span class="help-icon" title="格式：YYYYMMDD">?</span>
+
+    <div v-if="dateType === 'lunar'" class="form-row">
+      <label class="leap-option">
+        <input v-model="isLeapMonth" type="checkbox" />
+        <span>闰月</span>
       </label>
-      <input 
+      <p class="field-hint">若生于闰月请勾选，例如闰五月</p>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="birth-date">
+        <span class="required" aria-hidden="true">*</span>
+        生日
+      </label>
+      <input
+        id="birth-date"
         v-model="birthDate"
         type="text"
+        inputmode="numeric"
         class="text-input"
+        :class="{ 'has-error': dateError }"
         placeholder="19950624"
         maxlength="8"
+        aria-describedby="birth-date-hint birth-date-error"
+        :aria-invalid="!!dateError"
+        @blur="validateDate"
       />
+      <p id="birth-date-hint" class="field-hint">
+        {{ dateType === 'lunar' ? '农历 YYYYMMDD，例如 19980918 表示农历九月十八' : '阳历 YYYYMMDD，例如 19950624' }}
+      </p>
+      <p v-if="dateError" id="birth-date-error" class="field-error" role="alert">{{ dateError }}</p>
     </div>
-    
-    <!-- 时辰 -->
+
     <div class="form-row">
-      <label class="form-label">
-        <span class="required">*</span>
-        时辰
-      </label>
+      <label class="form-label" for="birth-hour">时辰</label>
       <div class="select-wrapper">
-        <select v-model="hourIndex" class="select-input">
+        <select id="birth-hour" v-model="hourIndex" class="select-input">
           <option v-for="item in hourOptions" :key="item.value" :value="item.value">
             {{ item.label }}
           </option>
         </select>
       </div>
     </div>
-    
-    <!-- 性别 -->
+
     <div class="form-row">
-      <label class="form-label">
-        <span class="required">*</span>
+      <span class="form-label" id="gender-label">
+        <span class="required" aria-hidden="true">*</span>
         性别
-      </label>
-      <div class="gender-toggle">
+      </span>
+      <div class="gender-toggle" role="radiogroup" aria-labelledby="gender-label">
         <label class="gender-option" :class="{ active: gender === '男' }">
           <input type="radio" v-model="gender" value="男" />
-          <span class="radio-dot"></span>
+          <span class="radio-dot" aria-hidden="true"></span>
           男
         </label>
         <label class="gender-option" :class="{ active: gender === '女' }">
           <input type="radio" v-model="gender" value="女" />
-          <span class="radio-dot"></span>
+          <span class="radio-dot" aria-hidden="true"></span>
           女
         </label>
       </div>
     </div>
-    
-    <!-- 名字 -->
+
     <div class="form-row">
-      <label class="form-label">名字</label>
-      <input v-model="name" type="text" class="text-input" placeholder="" />
+      <label class="form-label" for="flow-year">流年</label>
+      <input
+        id="flow-year"
+        v-model.number="flowYear"
+        type="number"
+        class="text-input"
+        min="1900"
+        max="2100"
+        aria-describedby="flow-year-hint"
+        @change="emitFlowYear"
+      />
+      <p id="flow-year-hint" class="field-hint">查看该年流年所在宫位（默认当前年）</p>
     </div>
-    
-    <!-- 排盘按钮 -->
-    <button class="submit-btn" :class="{ loading }" @click="handleSubmit">
-      {{ loading ? '排盘中...' : '排 盘' }}
+
+    <button
+      type="button"
+      class="submit-btn"
+      :disabled="loading"
+      :aria-busy="loading"
+      @click="handleSubmit"
+    >
+      <span v-if="loading" class="spinner" aria-hidden="true"></span>
+      {{ loading ? '排盘中…' : '开始排盘' }}
     </button>
-    
-    <!-- 快捷键 -->
-    <div class="shortcuts">
-      <div class="shortcut">
-        <kbd>shift</kbd><span>+</span><kbd>L</kbd>
-        <span class="desc">保存的星盘</span>
-      </div>
-      <div class="shortcut">
-        <kbd>shift</kbd><span>+</span><kbd>F</kbd>
-        <span class="desc">全屏/退出</span>
-      </div>
-      <div class="shortcut">
-        <kbd>shift</kbd><span>+</span><kbd>P</kbd>
-        <span class="desc">设置</span>
-      </div>
-      <div class="shortcut">
-        <kbd>shift</kbd><span>+</span><kbd>D</kbd>
-        <span class="desc">下载</span>
-      </div>
-      <div class="shortcut">
-        <kbd>shift</kbd><span>+</span><kbd>S</kbd>
-        <span class="desc">保存</span>
-      </div>
+
+    <div class="tips" aria-label="使用提示">
+      <p class="tips-title">使用提示</p>
+      <ul class="tips-list">
+        <li>点击宫位可查看星曜详情</li>
+        <li>宫内显示主星亮度（庙旺利陷等）与小限虚岁</li>
+        <li>调整「流年」年份可标记流年所在宫位</li>
+        <li>不确定时辰时可多试几个时辰对照</li>
+      </ul>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import {
+  resolveBirthDate,
+  validateLunarYmd,
+  validateSolarYmd,
+  type BirthCalendar
+} from '@ziweidoushu/core'
 
 const emit = defineEmits<{
-  submit: [data: { date: Date; gender: '男' | '女' }]
+  submit: [data: { date: Date; gender: '男' | '女'; flowYear: number; calendar: BirthCalendar }]
+  'update:flowYear': [year: number]
 }>()
 
 defineProps<{ loading?: boolean }>()
 
-const dateType = ref<'solar' | 'lunar'>('solar')
+const dateType = ref<BirthCalendar>('solar')
 const birthDate = ref('19950624')
+const isLeapMonth = ref(false)
 const hourIndex = ref(10)
 const gender = ref<'男' | '女'>('男')
-const name = ref('')
+const flowYear = ref(new Date().getFullYear())
+const dateError = ref('')
+
+const emitFlowYear = () => {
+  if (flowYear.value >= 1900 && flowYear.value <= 2100) {
+    emit('update:flowYear', flowYear.value)
+  }
+}
 
 const hourOptions = [
-  { value: 0, label: '早子时(00:00~01:00)' },
-  { value: 1, label: '丑时(01:00~03:00)' },
-  { value: 2, label: '寅时(03:00~05:00)' },
-  { value: 3, label: '卯时(05:00~07:00)' },
-  { value: 4, label: '辰时(07:00~09:00)' },
-  { value: 5, label: '巳时(09:00~11:00)' },
-  { value: 6, label: '午时(11:00~13:00)' },
-  { value: 7, label: '未时(13:00~15:00)' },
-  { value: 8, label: '申时(15:00~17:00)' },
-  { value: 9, label: '酉时(17:00~19:00)' },
-  { value: 10, label: '戌时(19:00~21:00)' },
-  { value: 11, label: '亥时(21:00~23:00)' },
-  { value: 12, label: '晚子时(23:00~00:00)' }
+  { value: 0, label: '早子时 (00:00–01:00)' },
+  { value: 1, label: '丑时 (01:00–03:00)' },
+  { value: 2, label: '寅时 (03:00–05:00)' },
+  { value: 3, label: '卯时 (05:00–07:00)' },
+  { value: 4, label: '辰时 (07:00–09:00)' },
+  { value: 5, label: '巳时 (09:00–11:00)' },
+  { value: 6, label: '午时 (11:00–13:00)' },
+  { value: 7, label: '未时 (13:00–15:00)' },
+  { value: 8, label: '申时 (15:00–17:00)' },
+  { value: 9, label: '酉时 (17:00–19:00)' },
+  { value: 10, label: '戌时 (19:00–21:00)' },
+  { value: 11, label: '亥时 (21:00–23:00)' },
+  { value: 12, label: '晚子时 (23:00–00:00)' }
 ]
 
+function validateDate(): boolean {
+  const dateStr = birthDate.value.trim()
+  if (dateStr.length !== 8 || !/^\d{8}$/.test(dateStr)) {
+    dateError.value = '请输入 8 位数字，格式 YYYYMMDD'
+    return false
+  }
+
+  const year = parseInt(dateStr.substring(0, 4), 10)
+  const month = parseInt(dateStr.substring(4, 6), 10)
+  const day = parseInt(dateStr.substring(6, 8), 10)
+
+  const valid =
+    dateType.value === 'lunar'
+      ? validateLunarYmd(year, month, day, isLeapMonth.value)
+      : validateSolarYmd(year, month, day)
+
+  if (!valid) {
+    dateError.value =
+      dateType.value === 'lunar'
+        ? isLeapMonth.value
+          ? '农历闰月日期无效，请检查年月日'
+          : '农历日期无效，请检查年月日'
+        : '阳历日期无效，请检查年月日'
+    return false
+  }
+
+  dateError.value = ''
+  return true
+}
+
 const handleSubmit = () => {
-  const dateStr = birthDate.value
-  if (dateStr.length !== 8) return
-  
-  const year = parseInt(dateStr.substring(0, 4))
-  const month = parseInt(dateStr.substring(4, 6))
-  const day = parseInt(dateStr.substring(6, 8))
-  
+  if (!validateDate()) return
+
+  const dateStr = birthDate.value.trim()
+  const year = parseInt(dateStr.substring(0, 4), 10)
+  const month = parseInt(dateStr.substring(4, 6), 10)
+  const day = parseInt(dateStr.substring(6, 8), 10)
+
   const hourMap: Record<number, number> = {
     0: 0, 1: 2, 2: 4, 3: 6, 4: 8, 5: 10,
     6: 12, 7: 14, 8: 16, 9: 18, 10: 20, 11: 22, 12: 23
   }
-  
+
   const hour = hourMap[hourIndex.value] ?? 12
-  const birthDateObj = new Date(year, month - 1, day, hour, 0, 0)
-  
-  emit('submit', { date: birthDateObj, gender: gender.value })
+
+  try {
+    const date = resolveBirthDate({
+      calendar: dateType.value,
+      year,
+      month,
+      day,
+      hour,
+      isLeapMonth: isLeapMonth.value
+    })
+    emit('update:flowYear', flowYear.value)
+    emit('submit', {
+      date,
+      gender: gender.value,
+      flowYear: flowYear.value,
+      calendar: dateType.value
+    })
+  } catch {
+    dateError.value = '日期转换失败，请检查输入'
+  }
 }
 </script>
 
 <style scoped>
 .chart-input {
-  padding: 20px;
+  padding: var(--space-5);
+}
+
+.panel-title {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 .form-row {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .form-label {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  color: #e0e0e0;
-  margin-bottom: 8px;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
 }
 
 .required {
-  color: #ff4d4f;
+  color: var(--color-error);
 }
 
-.help-icon {
+.field-hint {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.field-error {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-error);
+}
+
+.leap-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.leap-option input {
   width: 16px;
   height: 16px;
-  background: #333;
-  border-radius: 50%;
-  font-size: 11px;
-  color: #888;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: help;
+  accent-color: var(--color-primary);
 }
 
-/* 日期类型切换 */
 .type-toggle {
   display: flex;
-  background: #1a1a1a;
-  border-radius: 6px;
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-sm);
   padding: 3px;
-  border: 1px solid #333;
+  border: 1px solid var(--color-border);
 }
 
 .toggle-btn {
   flex: 1;
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
   border: none;
   background: transparent;
-  color: #888;
-  font-size: 13px;
-  border-radius: 4px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  border-radius: calc(var(--radius-sm) - 2px);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .toggle-btn.active {
-  background: #6366f1;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-weight: 500;
 }
 
-/* 输入框 */
-.text-input, .select-input {
+.toggle-btn:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.text-input,
+.select-input {
   width: 100%;
-  padding: 10px 12px;
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 6px;
-  color: #e0e0e0;
-  font-size: 14px;
+  min-height: 44px;
+  padding: 10px var(--space-3);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--text-base);
   outline: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
-.text-input:focus, .select-input:focus {
-  border-color: #6366f1;
+.text-input:focus,
+.select-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.text-input.has-error {
+  border-color: var(--color-error);
 }
 
 .select-wrapper {
@@ -241,51 +363,65 @@ const handleSubmit = () => {
 }
 
 .select-wrapper::after {
-  content: '▼';
+  content: '';
   position: absolute;
-  right: 12px;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #666;
-  font-size: 10px;
+  border: 5px solid transparent;
+  border-top-color: var(--color-text-muted);
   pointer-events: none;
 }
 
 .select-input {
   appearance: none;
-  padding-right: 30px;
+  padding-right: 36px;
+  cursor: pointer;
 }
 
-/* 性别选择 */
 .gender-toggle {
   display: flex;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .gender-option {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #888;
-  font-size: 14px;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
   cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .gender-option input {
-  display: none;
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
 .radio-dot {
-  width: 16px;
-  height: 16px;
-  border: 2px solid #555;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border);
   border-radius: 50%;
   position: relative;
+  flex-shrink: 0;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+.gender-option.active {
+  color: var(--color-text);
 }
 
 .gender-option.active .radio-dot {
-  border-color: #6366f1;
-  background: #6366f1;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
 }
 
 .gender-option.active .radio-dot::after {
@@ -296,64 +432,91 @@ const handleSubmit = () => {
   transform: translate(-50%, -50%);
   width: 6px;
   height: 6px;
-  background: #fff;
+  background: var(--color-text-inverse);
   border-radius: 50%;
 }
 
-.gender-option.active {
-  color: #e0e0e0;
+.gender-option:focus-within {
+  box-shadow: var(--focus-ring);
 }
 
-/* 排盘按钮 */
 .submit-btn {
   width: 100%;
-  padding: 12px;
-  margin-top: 8px;
-  background: #6366f1;
-  border: none;
-  border-radius: 6px;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.submit-btn:hover {
-  background: #818cf8;
-}
-
-/* 快捷键 */
-.shortcuts {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid #222;
-}
-
-.shortcut {
+  min-height: 48px;
+  margin-top: var(--space-2);
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 8px;
-  font-size: 12px;
-  color: #666;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-inverse);
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
-kbd {
-  padding: 3px 8px;
-  background: #2a2a2a;
-  border-radius: 4px;
-  font-family: monospace;
-  font-size: 11px;
-  color: #999;
+.submit-btn:hover:not(:disabled) {
+  background: var(--color-primary-hover);
 }
 
-.shortcut span:not(kbd) {
-  color: #444;
+.submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
-.desc {
-  margin-left: 8px;
-  color: #555;
+.submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.submit-btn:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(10, 12, 16, 0.2);
+  border-top-color: var(--color-text-inverse);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.tips {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.tips-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tips-list {
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.7;
 }
 </style>

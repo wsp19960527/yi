@@ -1,169 +1,119 @@
 <template>
-  <div class="chart-info" v-if="chart">
-    <div class="info-grid">
-      <!-- 基本信息 -->
-      <div class="info-section">
-        <h3>基本信息</h3>
-        <div class="info-row">
-          <span class="label">性别：</span>
-          <span class="value">{{ chart.gender }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">阳历：</span>
-          <span class="value">{{ chart.solarDate }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">农历：</span>
-          <span class="value">
-            {{ chart.lunarDate.year }}年
-            {{ chart.lunarDate.month }}月
-            {{ chart.lunarDate.day }}日
-          </span>
-        </div>
-        <div class="info-row">
-          <span class="label">生肖：</span>
-          <span class="value">{{ chart.zodiac }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">星座：</span>
-          <span class="value">{{ chart.sign }}</span>
-        </div>
+  <div v-if="chart" class="chart-info">
+    <h3 class="info-heading">命盘摘要</h3>
+    <dl class="info-list">
+      <div class="info-item">
+        <dt>性别</dt>
+        <dd>{{ chart.gender }}</dd>
       </div>
-      
-      <!-- 四柱 -->
-      <div class="info-section">
-        <h3>四柱</h3>
-        <div class="info-row">
-          <span class="label">年柱：</span>
-          <span class="value ganzhi">
-            {{ chart.yearStemBranch.stem }}{{ chart.yearStemBranch.branch }}
-          </span>
-        </div>
-        <div class="info-row">
-          <span class="label">月柱：</span>
-          <span class="value ganzhi">
-            {{ chart.monthStemBranch.stem }}{{ chart.monthStemBranch.branch }}
-          </span>
-        </div>
-        <div class="info-row">
-          <span class="label">日柱：</span>
-          <span class="value ganzhi">
-            {{ chart.dayStemBranch.stem }}{{ chart.dayStemBranch.branch }}
-          </span>
-        </div>
-        <div class="info-row">
-          <span class="label">时柱：</span>
-          <span class="value ganzhi">
-            {{ chart.hourStemBranch.stem }}{{ chart.hourStemBranch.branch }}
-          </span>
-        </div>
+      <div class="info-item">
+        <dt>阳历</dt>
+        <dd>{{ chart.solarDate }}</dd>
       </div>
-      
-      <!-- 命盘信息 -->
-      <div class="info-section">
-        <h3>命盘信息</h3>
-        <div class="info-row">
-          <span class="label">五行局：</span>
-          <span class="value highlight">{{ chart.fiveElementsName }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">命主：</span>
-          <span class="value">{{ chart.soul }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">身主：</span>
-          <span class="value">{{ chart.body }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">命宫：</span>
-          <span class="value">
-            {{ getSoulPalace()?.name }} ({{ getSoulPalace()?.branch }})
-          </span>
-        </div>
-        <div class="info-row">
-          <span class="label">身宫：</span>
-          <span class="value">
-            {{ getBodyPalace()?.name }} ({{ getBodyPalace()?.branch }})
-          </span>
-        </div>
+      <div class="info-item">
+        <dt>农历</dt>
+        <dd>
+          {{ chart.lunarDate.year }}年{{ chart.lunarDate.month }}月{{ chart.lunarDate.day }}日
+          <span v-if="chart.lunarDate.isLeap" class="tag">闰月</span>
+        </dd>
       </div>
-    </div>
+      <div class="info-item">
+        <dt>生肖</dt>
+        <dd>{{ chart.zodiac }}</dd>
+      </div>
+      <div class="info-item">
+        <dt>星座</dt>
+        <dd>{{ chart.sign }}</dd>
+      </div>
+      <div class="info-item">
+        <dt>五行局</dt>
+        <dd class="highlight">{{ chart.fiveElementsName }}</dd>
+      </div>
+      <div class="info-item">
+        <dt>命宫</dt>
+        <dd>{{ getSoulPalace()?.name }} ({{ getSoulPalace()?.branch }})</dd>
+      </div>
+      <div class="info-item">
+        <dt>身宫</dt>
+        <dd>{{ getBodyPalace()?.name }} ({{ getBodyPalace()?.branch }})</dd>
+      </div>
+    </dl>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { Chart, Palace } from '@ziweidoushu/core'
 
-const props = defineProps<{
-  chart: Chart | null
-}>()
+const props = defineProps<{ chart: Chart | null }>()
 
-// 获取命宫
-const getSoulPalace = (): Palace | undefined => {
-  return props.chart?.palaces.find(p => p.isSoulPalace)
-}
+const getSoulPalace = (): Palace | undefined =>
+  props.chart?.palaces.find(p => p.isSoulPalace)
 
-// 获取身宫
-const getBodyPalace = (): Palace | undefined => {
-  return props.chart?.palaces.find(p => p.isBodyPalace)
-}
+const getBodyPalace = (): Palace | undefined =>
+  props.chart?.palaces.find(p => p.isBodyPalace)
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .chart-info {
-  background: #fff;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
 }
 
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px;
+.info-heading {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
-.info-section {
-  h3 {
-    margin: 0 0 12px 0;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #409eff;
-    color: #303133;
-    font-size: 16px;
-    font-weight: 600;
-  }
+.info-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-.info-row {
+.info-item {
   display: flex;
   justify-content: space-between;
-  padding: 6px 0;
-  border-bottom: 1px dashed #ebeef5;
-  
-  &:last-child {
-    border-bottom: none;
-  }
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
-.label {
-  color: #909399;
-  font-size: 14px;
+.info-item:last-child {
+  border-bottom: none;
 }
 
-.value {
-  color: #303133;
+.info-item dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.info-item dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
   font-weight: 500;
-  font-size: 14px;
-  
-  &.ganzhi {
-    font-size: 16px;
-    font-weight: 600;
-    color: #409eff;
-  }
-  
-  &.highlight {
-    color: #e6a23c;
-    font-weight: 600;
-  }
+  text-align: right;
+}
+
+.info-item dd.highlight {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  font-size: 10px;
+  border-radius: 4px;
+  background: var(--color-primary-muted);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 </style>

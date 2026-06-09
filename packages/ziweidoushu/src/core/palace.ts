@@ -214,8 +214,8 @@ export function getPalaceNames(soulIndex: number): string[] {
   const names: string[] = [];
   
   for (let i = 0; i < 12; i++) {
-    // 从命宫开始逆数，得到从寅宫开始的宫名
-    const idx = fixIndex(i - soulIndex);
+    // 从命宫起逆时针排十二宫名（兄在命前一支，父母在命后一支）
+    const idx = fixIndex(soulIndex - i);
     names[i] = PALACE_NAMES[idx];
   }
   
@@ -274,7 +274,8 @@ export function getHoroscope(params: {
   const startStemIndex = getHeavenlyStemIndex(startStem);
   
   for (let i = 0; i < 12; i++) {
-    // 计算大限宫位索引
+    // 顺行：命→父→福…（PALACE 索引 0,11,10… → 地支递增）
+    // 逆行：命→兄→夫…（PALACE 索引 0,1,2… → 地支递减）
     let idx: number;
     if (isForward) {
       idx = fixIndex(soulIndex + i);
@@ -295,24 +296,84 @@ export function getHoroscope(params: {
       stem: getHeavenlyStemByIndex(stemIndex),
       branch: INDEX_TO_BRANCH[idx]
     };
-    
-    // 小限年龄
-    for (let j = 0; j < 10; j++) {
-      ages[idx].push(rangeStart + j);
-    }
   }
-  
+
   return { decadals, ages };
 }
 
 /**
- * 获取小限宫位
- * 
- * 小限由流年地支决定
- * 阳男阴女顺行，阴男阳女逆行
- * 
- * @param params 参数
- * @returns 小限宫位索引
+ * 小限起点宫（生年三合库支的对宫）
+ * 寅午戌→辰，申子辰→戌，亥卯未→丑，巳酉丑→未
+ */
+export function getMinorLimitStartIndex(yearBranch: Branch): number {
+  switch (yearBranch) {
+    case '寅':
+    case '午':
+    case '戌':
+      return branchToIndex('辰');
+    case '申':
+    case '子':
+    case '辰':
+      return branchToIndex('戌');
+    case '亥':
+    case '卯':
+    case '未':
+      return branchToIndex('丑');
+    case '巳':
+    case '酉':
+    case '丑':
+      return branchToIndex('未');
+  }
+}
+
+/**
+ * 起小限岁数（虚岁）
+ * 不论阴阳，男顺女逆；从小限宫起一岁，一年行一宫
+ */
+export function getMinorLimitAges(params: {
+  yearBranch: Branch;
+  gender: '男' | '女';
+  maxAge?: number;
+}): number[][] {
+  const { yearBranch, gender, maxAge = 120 } = params;
+  const startIndex = getMinorLimitStartIndex(yearBranch);
+  const isForward = gender === '男';
+  const ages: number[][] = new Array(12).fill(null).map(() => []);
+
+  for (let age = 1; age <= maxAge; age++) {
+    const offset = age - 1;
+    const idx = isForward
+      ? fixIndex(startIndex + offset)
+      : fixIndex(startIndex - offset);
+    ages[idx].push(age);
+  }
+
+  return ages;
+}
+
+/**
+ * 获取指定虚岁的小限宫位
+ */
+export function getMinorLimitPalaceForAge(params: {
+  age: number;
+  yearBranch: Branch;
+  gender: '男' | '女';
+}): number {
+  const { age, yearBranch, gender } = params;
+  if (age < 1) {
+    return getMinorLimitStartIndex(yearBranch);
+  }
+  const startIndex = getMinorLimitStartIndex(yearBranch);
+  const isForward = gender === '男';
+  const offset = age - 1;
+  return isForward
+    ? fixIndex(startIndex + offset)
+    : fixIndex(startIndex - offset);
+}
+
+/**
+ * 获取小限宫位（给定流年地支时的行限宫，与本命小限过宫法不同）
+ * @deprecated 请优先使用 getMinorLimitPalaceForAge
  */
 export function getAgePalace(params: {
   yearBranch: Branch;       // 年支

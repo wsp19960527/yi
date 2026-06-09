@@ -1,0 +1,93 @@
+/**
+ * 紫微排盘设计令牌 — 深色传统风
+ * 对齐 UI-UX-Pro：语义色、间距刻度、可访问对比度
+ */
+:root {
+  /* 背景层级 */
+  --color-bg-base: #0a0c10;
+  --color-bg-elevated: #12151c;
+  --color-bg-surface: #181c26;
+  --color-bg-muted: #1e2430;
+  --color-bg-hover: #222836;
+
+  /* 边框 */
+  --color-border: #2a3142;
+  --color-border-subtle: #222733;
+  --color-border-focus: #c9a227;
+
+  /* 文字 */
+  --color-text: #e8e4dc;
+  --color-text-secondary: #a8adb8;
+  --color-text-muted: #6b7280;
+  --color-text-inverse: #0a0c10;
+
+  /* 品牌 / 强调 — 金色调（命理传统） */
+  --color-primary: #c9a227;
+  --color-primary-hover: #dbb84a;
+  --color-primary-muted: rgba(201, 162, 39, 0.12);
+  --color-primary-border: rgba(201, 162, 39, 0.35);
+
+  /* 语义色 */
+  --color-accent-purple: #9d7cd8;
+  --color-accent-cyan: #38bdf8;
+  --color-error: #f87171;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+
+  /* 星曜 */
+  --color-star-miao: #ef4444;
+  --color-star-wang: #f59e0b;
+  --color-star-li: #60a5fa;
+  --color-star-xian: #64748b;
+  --color-star-ji: #34d399;
+
+  /* 间距 (4pt grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+  /* 字体 */
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+
+  /* 字号 */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+
+  /* 动效 */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* 布局 */
+  --sidebar-width: 340px;
+  --header-height: 56px;
+  --focus-ring: 0 0 0 3px rgba(201, 162, 39, 0.35);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+}

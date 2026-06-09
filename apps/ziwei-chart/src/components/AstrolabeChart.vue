@@ -1,191 +1,327 @@
 <template>
   <div class="astrolabe-chart">
-    <!-- 顶部信息栏 -->
-    <div class="top-bar" v-if="chart">
-      <span class="info-item"><span class="label">五行局：</span><span class="value">{{ chart.fiveElementsName }}</span></span>
-      <span class="info-item"><span class="label">四柱：</span><span class="value">{{ chart.yearStemBranch.stem }}{{ chart.yearStemBranch.branch }} {{ chart.monthStemBranch.stem }}{{ chart.monthStemBranch.branch }} {{ chart.dayStemBranch.stem }}{{ chart.dayStemBranch.branch }} {{ chart.hourStemBranch.stem }}{{ chart.hourStemBranch.branch }}</span></span>
-      <span class="info-item"><span class="label">阳历：</span><span class="value">{{ chart.solarDate }}</span></span>
-      <span class="info-item"><span class="label">命宫：</span><span class="value">{{ chart.palaces[chart.soulIndex]?.branch }}</span></span>
-      <span class="info-item"><span class="label">命主：</span><span class="value">{{ chart.soul }}</span></span>
-      <span class="info-item"><span class="label">身主：</span><span class="value">{{ chart.body }}</span></span>
-    </div>
-    
-    <!-- 命盘主体 - 顺时针排列 -->
-    <div class="chart-container" v-if="chart">
-      <!-- 第1行：巳 午 未 申 -->
+    <div v-if="chart" ref="chartWrapperRef" class="chart-wrapper">
+      <svg
+        v-if="relationLines.length"
+        class="relation-lines"
+        aria-hidden="true"
+      >
+        <line
+          v-for="(line, index) in relationLines"
+          :key="index"
+          :x1="line.x1"
+          :y1="line.y1"
+          :x2="line.x2"
+          :y2="line.y2"
+          :class="line.type"
+        />
+      </svg>
+
+      <div class="chart-container">
       <div class="row">
-        <PalaceBox 
-          :palace="getPalaceByBranch('巳')"
-          :is-selected="isSelected('巳')"
-          :is-sanfang="isSanfangByBranch('巳')"
-          :is-duigong="isDuigongByBranch('巳')"
-          @click="handleClickByBranch('巳')"
-        />
-        <PalaceBox 
-          :palace="getPalaceByBranch('午')"
-          :is-selected="isSelected('午')"
-          :is-sanfang="isSanfangByBranch('午')"
-          :is-duigong="isDuigongByBranch('午')"
-          @click="handleClickByBranch('午')"
-        />
-        <PalaceBox 
-          :palace="getPalaceByBranch('未')"
-          :is-selected="isSelected('未')"
-          :is-sanfang="isSanfangByBranch('未')"
-          :is-duigong="isDuigongByBranch('未')"
-          @click="handleClickByBranch('未')"
-        />
-        <PalaceBox 
-          :palace="getPalaceByBranch('申')"
-          :is-selected="isSelected('申')"
-          :is-sanfang="isSanfangByBranch('申')"
-          :is-duigong="isDuigongByBranch('申')"
-          @click="handleClickByBranch('申')"
+        <PalaceBox
+          v-for="branch in row1"
+          :key="branch"
+          :palace="getPalaceByBranch(branch)"
+          :is-selected="isSelected(branch)"
+          :is-sanfang="isSanfangByBranch(branch)"
+          :is-duigong="isDuigongByBranch(branch)"
+          :flow-year-branch="props.flowYearBranch"
+          :flow-year-stem="props.flowYearStem"
+          @click="handleClickByBranch(branch)"
+          @hover="onPalaceHover(branch)"
+          @leave="onPalaceLeave"
         />
       </div>
-      
-      <!-- 第2行：辰 + 中间 + 酉 -->
-      <div class="row middle-row">
-        <PalaceBox 
+
+      <div class="middle-grid">
+        <PalaceBox
+          class="palace-chen"
           :palace="getPalaceByBranch('辰')"
           :is-selected="isSelected('辰')"
           :is-sanfang="isSanfangByBranch('辰')"
           :is-duigong="isDuigongByBranch('辰')"
+          :flow-year-branch="props.flowYearBranch"
+          :flow-year-stem="props.flowYearStem"
           @click="handleClickByBranch('辰')"
+          @hover="onPalaceHover('辰')"
+          @leave="onPalaceLeave"
         />
-        <div class="center-area">
-          <div class="center-title">基本信息</div>
-          <div class="center-content">
-            <div>阳历：{{ chart.solarDate }}</div>
-            <div>农历：{{ chart.lunarDate.year }}年{{ chart.lunarDate.month }}月{{ chart.lunarDate.day }}日</div>
-            <div>四柱：{{ chart.yearStemBranch.stem }}{{ chart.yearStemBranch.branch }} {{ chart.monthStemBranch.stem }}{{ chart.monthStemBranch.branch }} {{ chart.dayStemBranch.stem }}{{ chart.dayStemBranch.branch }} {{ chart.hourStemBranch.stem }}{{ chart.hourStemBranch.branch }}</div>
-            <div>时辰：{{ chart.hourStemBranch.stem }}{{ chart.hourStemBranch.branch }}</div>
-            <div>生肖：{{ chart.zodiac }}</div>
-            <div>命宫：{{ chart.palaces[chart.soulIndex]?.branch }}</div>
-          </div>
-        </div>
-        <PalaceBox 
+        <PalaceBox
+          class="palace-you"
           :palace="getPalaceByBranch('酉')"
           :is-selected="isSelected('酉')"
           :is-sanfang="isSanfangByBranch('酉')"
           :is-duigong="isDuigongByBranch('酉')"
+          :flow-year-branch="props.flowYearBranch"
+          :flow-year-stem="props.flowYearStem"
           @click="handleClickByBranch('酉')"
+          @hover="onPalaceHover('酉')"
+          @leave="onPalaceLeave"
         />
-      </div>
-      
-      <!-- 第3行：卯 + 中间 + 戌 -->
-      <div class="row middle-row">
-        <PalaceBox 
+        <PalaceBox
+          class="palace-mao"
           :palace="getPalaceByBranch('卯')"
           :is-selected="isSelected('卯')"
           :is-sanfang="isSanfangByBranch('卯')"
           :is-duigong="isDuigongByBranch('卯')"
+          :flow-year-branch="props.flowYearBranch"
+          :flow-year-stem="props.flowYearStem"
           @click="handleClickByBranch('卯')"
+          @hover="onPalaceHover('卯')"
+          @leave="onPalaceLeave"
         />
-        <div class="center-area">
-          <div class="center-title">运限信息</div>
-          <div class="center-content">
-            <div>命主：{{ chart.soul }}</div>
-            <div>身主：{{ chart.body }}</div>
-            <div>身宫：{{ chart.palaces[chart.bodyIndex]?.branch }}</div>
-            <div>五行局：{{ chart.fiveElementsName }}</div>
-          </div>
-        </div>
-        <PalaceBox 
+        <PalaceBox
+          class="palace-xu"
           :palace="getPalaceByBranch('戌')"
           :is-selected="isSelected('戌')"
           :is-sanfang="isSanfangByBranch('戌')"
           :is-duigong="isDuigongByBranch('戌')"
+          :flow-year-branch="props.flowYearBranch"
+          :flow-year-stem="props.flowYearStem"
           @click="handleClickByBranch('戌')"
+          @hover="onPalaceHover('戌')"
+          @leave="onPalaceLeave"
+        />
+
+        <div class="center-hub">
+          <dl class="center-grid">
+            <div class="center-item">
+              <dt>阳历</dt>
+              <dd>{{ chart.solarDate }}</dd>
+            </div>
+            <div class="center-item">
+              <dt>农历</dt>
+              <dd>
+                {{ chart.lunarDate.year }}年{{ chart.lunarDate.month }}月{{ chart.lunarDate.day }}日
+                <span v-if="chart.lunarDate.isLeap" class="leap-tag">闰</span>
+              </dd>
+            </div>
+            <div class="center-item">
+              <dt>生肖</dt>
+              <dd>{{ chart.zodiac }}</dd>
+            </div>
+            <div class="center-item">
+              <dt>星座</dt>
+              <dd>{{ chart.sign }}</dd>
+            </div>
+            <div class="center-item">
+              <dt>五行局</dt>
+              <dd class="highlight">{{ chart.fiveElementsName }}</dd>
+            </div>
+            <div class="center-item">
+              <dt>命宫</dt>
+              <dd>{{ chart.palaces[chart.soulIndex]?.name }} · {{ chart.palaces[chart.soulIndex]?.branch }}</dd>
+            </div>
+            <div class="center-item">
+              <dt>身宫</dt>
+              <dd>{{ chart.palaces[chart.bodyIndex]?.name }} · {{ chart.palaces[chart.bodyIndex]?.branch }}</dd>
+            </div>
+            <div class="center-item">
+              <dt>命主</dt>
+              <dd class="highlight">{{ chart.soul }}</dd>
+            </div>
+            <div class="center-item">
+              <dt>身主</dt>
+              <dd class="highlight">{{ chart.body }}</dd>
+            </div>
+          </dl>
+
+          <dl class="center-row">
+            <div v-for="pillar in pillars" :key="pillar.label" class="center-item">
+              <dt>{{ pillar.label }}</dt>
+              <dd class="highlight">{{ pillar.stem }}{{ pillar.branch }}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="row">
+        <PalaceBox
+          v-for="branch in row4"
+          :key="branch"
+          :palace="getPalaceByBranch(branch)"
+          :is-selected="isSelected(branch)"
+          :is-sanfang="isSanfangByBranch(branch)"
+          :is-duigong="isDuigongByBranch(branch)"
+          :flow-year-branch="props.flowYearBranch"
+          :flow-year-stem="props.flowYearStem"
+          @click="handleClickByBranch(branch)"
+          @hover="onPalaceHover(branch)"
+          @leave="onPalaceLeave"
         />
       </div>
-      
-      <!-- 第4行：寅 丑 子 亥 -->
-      <div class="row">
-        <PalaceBox 
-          :palace="getPalaceByBranch('寅')"
-          :is-selected="isSelected('寅')"
-          :is-sanfang="isSanfangByBranch('寅')"
-          :is-duigong="isDuigongByBranch('寅')"
-          @click="handleClickByBranch('寅')"
-        />
-        <PalaceBox 
-          :palace="getPalaceByBranch('丑')"
-          :is-selected="isSelected('丑')"
-          :is-sanfang="isSanfangByBranch('丑')"
-          :is-duigong="isDuigongByBranch('丑')"
-          @click="handleClickByBranch('丑')"
-        />
-        <PalaceBox 
-          :palace="getPalaceByBranch('子')"
-          :is-selected="isSelected('子')"
-          :is-sanfang="isSanfangByBranch('子')"
-          :is-duigong="isDuigongByBranch('子')"
-          @click="handleClickByBranch('子')"
-        />
-        <PalaceBox 
-          :palace="getPalaceByBranch('亥')"
-          :is-selected="isSelected('亥')"
-          :is-sanfang="isSanfangByBranch('亥')"
-          :is-duigong="isDuigongByBranch('亥')"
-          @click="handleClickByBranch('亥')"
-        />
       </div>
     </div>
-    
-    <div v-else class="empty">
-      <div class="empty-text">请输入出生信息开始排盘</div>
+
+    <div v-else class="empty" role="status">
+      <div class="empty-icon" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="48" height="48" rx="8" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+          <path d="M20 32h24M32 20v24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+      <p class="empty-title">{{ loading ? '正在排盘…' : '尚未生成命盘' }}</p>
+      <p class="empty-desc">
+        {{ loading ? '请稍候' : '在右侧填写出生信息，点击「开始排盘」' }}
+      </p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import type { Chart, Palace, Branch } from '@ziweidoushu/core'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import type { Chart, Palace, Branch, Stem } from '@ziweidoushu/core'
 import PalaceBox from './PalaceBox.vue'
 
-const props = defineProps<{ chart: Chart | null }>()
+const props = defineProps<{
+  chart: Chart | null
+  loading?: boolean
+  flowYearBranch?: Branch
+  flowYearStem?: Stem
+}>()
+
 const emit = defineEmits<{ 'palace-click': [palace: Palace] }>()
 
 const selectedPalace = ref<Palace | null>(null)
+const hoverPalace = ref<Palace | null>(null)
+const chartWrapperRef = ref<HTMLElement | null>(null)
 
-// 根据地支获取宫位
+interface RelationLine {
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+  type: 'sanfang' | 'duigong'
+}
+
+const relationLines = ref<RelationLine[]>([])
+
+const row1: Branch[] = ['巳', '午', '未', '申']
+const row4: Branch[] = ['寅', '丑', '子', '亥']
+
+/** 悬浮优先，否则沿用点击选中 */
+const highlightPalace = computed(() => hoverPalace.value ?? selectedPalace.value)
+
+const pillars = computed(() => {
+  if (!props.chart) return []
+  const c = props.chart
+  return [
+    { label: '年', stem: c.yearStemBranch.stem, branch: c.yearStemBranch.branch },
+    { label: '月', stem: c.monthStemBranch.stem, branch: c.monthStemBranch.branch },
+    { label: '日', stem: c.dayStemBranch.stem, branch: c.dayStemBranch.branch },
+    { label: '时', stem: c.hourStemBranch.stem, branch: c.hourStemBranch.branch }
+  ]
+})
+
 const getPalaceByBranch = (branch: Branch): Palace | undefined => {
   if (!props.chart) return undefined
   return props.chart.palaces.find(p => p.branch === branch)
 }
 
-// 是否选中
-const isSelected = (branch: Branch) => {
-  const palace = getPalaceByBranch(branch)
-  return selectedPalace.value?.index === palace?.index
-}
-
-// 根据地支获取宫位索引
 const getIndexByBranch = (branch: Branch): number => {
-  const palace = getPalaceByBranch(branch)
-  return palace?.index ?? -1
+  return getPalaceByBranch(branch)?.index ?? -1
 }
 
-// 三方四正判断
 const getSanfang = (idx: number) => ({
-  ben: idx,
   sanfang: [(idx + 4) % 12, (idx + 8) % 12],
   duigong: (idx + 6) % 12
 })
 
+const isSelected = (branch: Branch) => {
+  const palace = getPalaceByBranch(branch)
+  return highlightPalace.value?.index === palace?.index
+}
+
 const isSanfangByBranch = (branch: Branch) => {
-  if (!selectedPalace.value) return false
-  const rel = getSanfang(selectedPalace.value.index)
-  const idx = getIndexByBranch(branch)
-  return rel.sanfang.includes(idx)
+  if (!highlightPalace.value) return false
+  const rel = getSanfang(highlightPalace.value.index)
+  return rel.sanfang.includes(getIndexByBranch(branch))
 }
 
 const isDuigongByBranch = (branch: Branch) => {
-  if (!selectedPalace.value) return false
-  const rel = getSanfang(selectedPalace.value.index)
-  const idx = getIndexByBranch(branch)
-  return rel.duigong === idx
+  if (!highlightPalace.value) return false
+  return getSanfang(highlightPalace.value.index).duigong === getIndexByBranch(branch)
+}
+
+function getPalaceElement(branch: Branch): HTMLElement | null {
+  return chartWrapperRef.value?.querySelector(`[data-branch="${branch}"]`) ?? null
+}
+
+function getCenterPoint(el: HTMLElement, container: HTMLElement) {
+  const containerRect = container.getBoundingClientRect()
+  const rect = el.getBoundingClientRect()
+  return {
+    x: rect.left + rect.width / 2 - containerRect.left,
+    y: rect.top + rect.height / 2 - containerRect.top
+  }
+}
+
+function updateRelationLines() {
+  if (!hoverPalace.value || !chartWrapperRef.value || !props.chart) {
+    relationLines.value = []
+    return
+  }
+
+  const container = chartWrapperRef.value
+  const selfEl = getPalaceElement(hoverPalace.value.branch)
+  if (!selfEl) {
+    relationLines.value = []
+    return
+  }
+
+  const self = getCenterPoint(selfEl, container)
+  const rel = getSanfang(hoverPalace.value.index)
+  const lines: RelationLine[] = []
+
+  for (const idx of rel.sanfang) {
+    const branch = props.chart.palaces[idx]?.branch
+    if (!branch) continue
+    const target = getPalaceElement(branch)
+    if (!target) continue
+    const point = getCenterPoint(target, container)
+    lines.push({
+      x1: self.x,
+      y1: self.y,
+      x2: point.x,
+      y2: point.y,
+      type: 'sanfang'
+    })
+  }
+
+  const duigongBranch = props.chart.palaces[rel.duigong]?.branch
+  if (duigongBranch) {
+    const duigongEl = getPalaceElement(duigongBranch)
+    if (duigongEl) {
+      const point = getCenterPoint(duigongEl, container)
+      lines.push({
+        x1: self.x,
+        y1: self.y,
+        x2: point.x,
+        y2: point.y,
+        type: 'duigong'
+      })
+    }
+  }
+
+  relationLines.value = lines
+}
+
+async function onPalaceHover(branch: Branch) {
+  const palace = getPalaceByBranch(branch)
+  if (!palace) return
+  hoverPalace.value = palace
+  await nextTick()
+  updateRelationLines()
+}
+
+function onPalaceLeave(event: MouseEvent) {
+  const related = event.relatedTarget
+  if (related instanceof Node && chartWrapperRef.value?.contains(related)) {
+    return
+  }
+  hoverPalace.value = null
+  relationLines.value = []
 }
 
 const handleClickByBranch = (branch: Branch) => {
@@ -195,6 +331,33 @@ const handleClickByBranch = (branch: Branch) => {
     emit('palace-click', palace)
   }
 }
+
+let resizeObserver: ResizeObserver | null = null
+
+onMounted(() => {
+  resizeObserver = new ResizeObserver(() => {
+    if (hoverPalace.value) updateRelationLines()
+  })
+})
+
+watch(chartWrapperRef, (el, _, onCleanup) => {
+  if (!resizeObserver || !el) return
+  resizeObserver.observe(el)
+  onCleanup(() => resizeObserver?.unobserve(el))
+})
+
+onUnmounted(() => {
+  resizeObserver?.disconnect()
+})
+
+watch(
+  () => props.chart,
+  () => {
+    selectedPalace.value = null
+    hoverPalace.value = null
+    relationLines.value = []
+  }
+)
 </script>
 
 <style scoped>
@@ -202,129 +365,219 @@ const handleClickByBranch = (branch: Branch) => {
   position: relative;
 }
 
-/* 顶部信息栏 */
-.top-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 12px;
-  padding: 10px 16px;
-  background: #141414;
-  border-radius: 8px;
-  border: 1px solid #222;
+.chart-wrapper {
+  position: relative;
 }
 
-.info-item {
-  font-size: 13px;
+.relation-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
 }
 
-.info-item .label {
-  color: #888;
+.relation-lines line {
+  transition: opacity var(--duration-fast) var(--ease-out);
 }
 
-.info-item .value {
-  color: #e0e0e0;
-  font-weight: 500;
+.relation-lines line.sanfang {
+  stroke: var(--color-accent-purple);
+  stroke-width: 1.5;
+  stroke-dasharray: 7 5;
+  opacity: 0.9;
 }
 
-/* 命盘容器 */
+.relation-lines line.duigong {
+  stroke: var(--color-accent-cyan);
+  stroke-width: 1.25;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .relation-lines line {
+    transition: none;
+  }
+}
+
 .chart-container {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 3px;
+  max-width: 920px;
+  margin: 0 auto;
 }
 
 .row {
   display: flex;
-  gap: 8px;
+  gap: 3px;
 }
 
 .row > * {
   flex: 1;
+  min-width: 0;
 }
 
-/* 中间行特殊布局 */
-.middle-row {
-  min-height: 180px;
+.middle-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  min-height: 340px;
 }
 
-.middle-row > *:first-child,
-.middle-row > *:last-child {
-  flex: 0 0 calc(25% - 6px);
-  max-width: calc(25% - 6px);
+.palace-chen { grid-area: 1 / 1 / 2 / 2; }
+.palace-you { grid-area: 1 / 3 / 2 / 4; }
+.palace-mao { grid-area: 2 / 1 / 3 / 2; }
+.palace-xu { grid-area: 2 / 3 / 3 / 4; }
+
+.center-hub {
+  grid-area: 1 / 2 / 3 / 3;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
-.middle-row > .center-area {
-  flex: 1;
+.center-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
 }
 
-/* 中间信息区域 */
-.center-area {
-  background: #141414;
-  border: 1px solid #222;
-  border-radius: 8px;
-  padding: 16px;
+.center-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.center-item {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.center-item dt {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.center-item dd {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.center-item dd.highlight {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-family: var(--font-serif);
+}
+
+.leap-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 10px;
+  border-radius: 3px;
+  background: var(--color-primary-muted);
+  color: var(--color-primary);
+}
+
+.empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-height: min(70dvh, 640px);
+  padding: var(--space-8);
   text-align: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
 }
 
-.center-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #e0e0e0;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #222;
-  width: 100%;
+.empty-icon {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
 }
 
-.center-content {
-  font-size: 12px;
-  color: #888;
-  line-height: 1.8;
+.empty-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
 }
 
-.center-content div {
-  margin-bottom: 2px;
+.empty-desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  max-width: 280px;
 }
 
-/* 空状态 */
-.empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 600px;
-}
-
-.empty-text {
-  color: #555;
-  font-size: 15px;
-}
-
-/* 响应式 */
 @media (max-width: 1024px) {
-  .middle-row {
-    flex-direction: column;
+  .middle-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    min-height: auto;
   }
-  
-  .middle-row > *:first-child,
-  .middle-row > *:last-child {
-    flex: 1;
-    max-width: none;
-  }
-  
-  .center-area {
+
+  .center-hub {
+    grid-area: 1 / 1 / 2 / 3;
     order: -1;
-    min-height: 120px;
   }
+
+  .palace-chen { grid-area: 2 / 1 / 3 / 2; }
+  .palace-you { grid-area: 2 / 2 / 3 / 3; }
+  .palace-mao { grid-area: 3 / 1 / 4 / 2; }
+  .palace-xu { grid-area: 3 / 2 / 4 / 3; }
 }
 
 @media (max-width: 768px) {
-  .row {
+  .row:not(.middle-grid) {
     flex-direction: column;
+  }
+
+  .middle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .center-hub {
+    grid-area: auto;
+  }
+
+  .palace-chen,
+  .palace-you,
+  .palace-mao,
+  .palace-xu {
+    grid-area: auto;
+  }
+
+  .center-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .center-row {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 </style>

@@ -4,13 +4,14 @@
  * 参考：《紫微斗数全书》
  */
 
-import type { Branch } from '../types';
+import type { Branch, Gender, Stem } from '../types';
+import type { ChangshengDivide } from './chart-options';
 import { CHANGSHENG_12, FiveElementsClass } from '../data/constants';
-import { fixIndex, indexToBranch, getEarthlyBranchIndex } from '../utils';
+import { fixIndex, getEarthlyBranchIndex, getHeavenlyStemIndex } from '../utils';
 
 /**
  * 长生十二神起始位置（按五行局）
- * 阳男阴女顺行，阴男阳女逆行
+ * 《紫微斗数精成》：金长生在巳，木在亥，火在寅，水土在申
  */
 const CHANGSHENG_START: Record<FiveElementsClass, Branch> = {
   [FiveElementsClass.water2nd]: '申',  // 水二局长生于申
@@ -25,23 +26,22 @@ const CHANGSHENG_START: Record<FiveElementsClass, Branch> = {
  * 
  * 排法规则：
  * 1. 根据五行局确定长生起始位置
- * 2. 阳男阴女顺行，阴男阳女逆行
+ * 2. 男顺女逆（与大运顺逆不同）
  * 3. 从长生位置开始排列十二神
  * 
  * @param fiveElements 五行局
  * @param gender 性别
- * @param yearStemYinYang 年干阴阳（阳年/阴年）
+ * @param divide 顺逆规则：gender=男顺女逆，yinyang=阳男阴女顺
+ * @param yearStem divide=yinyang 时必填
  * @returns 各宫的长生十二神（从寅宫开始）
  */
 export function getChangSheng12(
   fiveElements: FiveElementsClass,
-  gender: '男' | '女',
-  yearStemYinYang: '阳' | '阴'
+  gender: Gender,
+  divide: ChangshengDivide = 'gender',
+  yearStem?: Stem
 ): string[] {
-  // 确定排列方向
-  // 阳男阴女顺行，阴男阳女逆行
-  const isForward = (gender === '男' && yearStemYinYang === '阳') ||
-                    (gender === '女' && yearStemYinYang === '阴');
+  const isForward = resolveChangshengForward(gender, divide, yearStem);
   
   // 获取长生起始地支
   const startBranch = CHANGSHENG_START[fiveElements];
@@ -69,6 +69,26 @@ export function getChangSheng12(
   }
   
   return result;
+}
+
+function resolveChangshengForward(
+  gender: Gender,
+  divide: ChangshengDivide,
+  yearStem?: Stem
+): boolean {
+  if (divide === 'gender') {
+    return gender === '男';
+  }
+
+  if (!yearStem) {
+    throw new Error('changshengDivide=yinyang 时需要提供 yearStem');
+  }
+
+  const yearYinYang = getHeavenlyStemIndex(yearStem) % 2 === 0 ? '阳' : '阴';
+  return (
+    (gender === '男' && yearYinYang === '阳') ||
+    (gender === '女' && yearYinYang === '阴')
+  );
 }
 
 /**
@@ -112,10 +132,9 @@ export function getChangSheng12Simple(
 export function getChangShengAtPalace(
   palaceIndex: number,
   fiveElements: FiveElementsClass,
-  gender: '男' | '女',
-  yearStemYinYang: '阳' | '阴'
+  gender: '男' | '女'
 ): string {
-  const changSheng12 = getChangSheng12(fiveElements, gender, yearStemYinYang);
+  const changSheng12 = getChangSheng12(fiveElements, gender);
   return changSheng12[palaceIndex];
 }
 
@@ -131,9 +150,8 @@ export function getChangShengAtPalace(
 export function findPalaceByChangSheng(
   name: string,
   fiveElements: FiveElementsClass,
-  gender: '男' | '女',
-  yearStemYinYang: '阳' | '阴'
+  gender: '男' | '女'
 ): number {
-  const changSheng12 = getChangSheng12(fiveElements, gender, yearStemYinYang);
+  const changSheng12 = getChangSheng12(fiveElements, gender);
   return changSheng12.indexOf(name);
 }

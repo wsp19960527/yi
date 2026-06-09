@@ -246,7 +246,8 @@ export function getZodiac(yearBranch: Branch): string {
 }
 
 /**
- * 闰月用于本命排盘时的月份（与 computeChart 的 fixLeap 一致：整月按下月推）
+ * 闰月用于本命排盘时的月份
+ * @deprecated 请使用 resolveChartLunarMonth（core/chart-options）
  */
 export function adjustLeapMonth(
   lunarMonth: number,

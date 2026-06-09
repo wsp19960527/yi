@@ -1,328 +1,435 @@
 <template>
-  <div 
+  <button
     v-if="palace"
+    type="button"
     class="palace-box"
     :class="{
       'is-selected': isSelected,
       'is-sanfang': isSanfang,
-      'is-duigong': isDuigong
+      'is-duigong': isDuigong,
+      'is-flow-year': isFlowYearPalace
     }"
+    :aria-label="ariaLabel"
+    :aria-pressed="isSelected"
+    :data-branch="palace.branch"
     @click="$emit('click')"
+    @mouseenter="$emit('hover')"
+    @mouseleave="$emit('leave', $event)"
   >
-    <!-- 顶部：大限 + 长生十二神 -->
-    <div class="palace-header">
-      <div class="decadal" v-if="palace.decadal">
-        <span class="decadal-label">大限</span>
-        <span class="decadal-stem">{{ palace.decadal.stem }}</span>
-        <span class="decadal-age">{{ palace.decadal.range[0] }} - {{ palace.decadal.range[1] }}</span>
+    <div class="stars-area">
+      <div class="main-stars-col">
+        <div
+          v-for="star in palace.majorStars"
+          :key="star.name"
+          class="major-star-row"
+          :class="getStarClass(star)"
+        >
+          <span class="star-name">{{ star.name }}</span>
+          <span v-if="getStarBrightnessLabel(star)" class="star-brightness">
+            {{ getStarBrightnessLabel(star) }}
+          </span>
+          <span
+            v-if="star.mutagen"
+            class="mutagen-badge"
+            :class="`mutagen-${star.mutagen}`"
+          >
+            {{ formatMutagen(star.mutagen) }}
+          </span>
+        </div>
+        <span v-if="!palace.majorStars.length" class="no-star">—</span>
       </div>
-      <div class="changsheng">
-        {{ palace.changsheng12 }}
+
+      <div class="adj-stars-col" aria-hidden="true">
+        <span v-for="star in palace.adjectiveStars" :key="star.name" class="adj-star">
+          {{ star.name }}
+        </span>
+      </div>
+
+      <div class="minor-stars-col" aria-hidden="true">
+        <span v-for="star in palace.minorStars" :key="star.name" class="minor-star">
+          {{ star.name }}
+        </span>
       </div>
     </div>
-    
-    <!-- 主体区域 -->
-    <div class="palace-body">
-      <!-- 左侧：杂曜 -->
-      <div class="side-stars left">
-        <div v-for="star in palace.adjectiveStars.slice(0, 4)" :key="star.name" class="star-item">
-          {{ star.name }}
-        </div>
-      </div>
-      
-      <!-- 中间：主星 -->
-      <div class="main-stars">
-        <div v-for="star in palace.majorStars" :key="star.name" class="star-item main" :class="getStarClass(star)">
-          {{ star.name }}<span v-if="star.brightness" class="brightness">{{ formatBrightness(star.brightness) }}</span>
-          <span v-if="star.mutagen" class="mutagen">{{ formatMutagen(star.mutagen) }}</span>
-        </div>
-      </div>
-      
-      <!-- 右侧：辅星 -->
-      <div class="side-stars right">
-        <div v-for="star in palace.minorStars.slice(0, 4)" :key="star.name" class="star-item">
-          {{ star.name }}
-        </div>
-      </div>
+
+    <div v-if="showFlowTags" class="flow-tags">
+      <span v-if="isFlowYearPalace && flowYearStem" class="tag tag-year">流年·{{ flowYearStem }}</span>
+      <span v-if="palace.decadal" class="tag tag-decadal">大限·{{ palace.decadal.stem }}</span>
+      <span v-if="palace.ages.length" class="tag tag-age">小限</span>
     </div>
-    
-    <!-- 底部：宫位信息 -->
+
     <div class="palace-footer">
       <div class="footer-left">
-        <span class="branch">{{ palace.branch }}</span>
-        <span v-if="palace.isSoulPalace" class="marker soul">命</span>
-        <span v-if="palace.isBodyPalace" class="marker body">身</span>
+        <div class="stage-row">
+          <span v-if="palace.boshi12" class="boshi">{{ palace.boshi12 }}</span>
+          <span class="changsheng">{{ palace.changsheng12 }}</span>
+        </div>
+        <div class="name-row">
+          <span class="palace-name">{{ displayPalaceName }}</span>
+          <span v-if="palace.isSoulPalace" class="marker soul">命</span>
+          <span v-if="palace.isBodyPalace" class="marker body">身</span>
+        </div>
       </div>
+
       <div class="footer-center">
-        <span class="palace-name">{{ palace.name }}</span>
+        <div v-if="palace.ages.length" class="limit-ages" title="小限虚岁">
+          {{ palace.ages.join(' ') }}
+        </div>
+        <div v-if="palace.decadal" class="decadal-range">
+          {{ palace.decadal.range[0] }} - {{ palace.decadal.range[1] }}
+        </div>
       </div>
+
       <div class="footer-right">
-        <span class="palace-stem">{{ palace.stem }}</span>
+        <span class="stem-branch">{{ palace.stem }}{{ palace.branch }}</span>
       </div>
     </div>
-  </div>
+  </button>
 </template>
 
 <script setup lang="ts">
-import type { Palace, Star, Brightness, Mutagen } from '@ziweidoushu/core'
+import { computed } from 'vue'
+import { getBrightnessLabel, type Palace, type Star, type Mutagen, type Branch, type Stem } from '@ziweidoushu/core'
 
 const props = defineProps<{
   palace?: Palace
   isSelected: boolean
   isSanfang: boolean
   isDuigong: boolean
+  flowYearBranch?: Branch
+  flowYearStem?: Stem
 }>()
 
-defineEmits<{
-  click: []
-}>()
+defineEmits<{ click: []; hover: []; leave: [event: MouseEvent] }>()
 
-// 格式化亮度
-const formatBrightness = (b: Brightness) => {
-  const map: Record<Brightness, string> = {
-    miao: '庙',
-    wang: '旺',
-    li: '利',
-    xian: '陷',
-    ji: '吉'
-  }
-  return map[b] || b
+const isFlowYearPalace = computed(
+  () => !!props.flowYearBranch && props.palace?.branch === props.flowYearBranch
+)
+
+const displayPalaceName = computed(() =>
+  props.palace?.name.replace(/宫$/, '') ?? ''
+)
+
+const showFlowTags = computed(
+  () =>
+    isFlowYearPalace.value ||
+    !!props.palace?.decadal ||
+    (props.palace?.ages.length ?? 0) > 0
+)
+
+const ariaLabel = computed(() => {
+  if (!props.palace) return ''
+  const stars = props.palace.majorStars
+    .map(s => `${s.name}${getStarBrightnessLabel(s) ? getStarBrightnessLabel(s) : ''}`)
+    .join('、')
+  return `${props.palace.name}，${props.palace.branch}宫，${stars || '无主星'}`
+})
+
+const getStarBrightnessLabel = (star: Star) => {
+  if (!props.palace) return undefined
+  return getBrightnessLabel(star.name, props.palace.index)
 }
 
-// 格式化四化
 const formatMutagen = (m: Mutagen) => {
   const map: Record<Mutagen, string> = {
-    lu: '禄',
-    quan: '权',
-    ke: '科',
-    ji: '忌'
+    lu: '禄', quan: '权', ke: '科', ji: '忌'
   }
   return map[m] || m
 }
 
-// 星耀样式类
 const getStarClass = (star: Star) => {
   const classes: string[] = []
-  
-  // 根据庙旺利陷设置颜色
-  if (star.brightness) {
-    switch (star.brightness) {
-      case 'miao': classes.push('brightness-miao'); break
-      case 'wang': classes.push('brightness-wang'); break
-      case 'li': classes.push('brightness-li'); break
-      case 'xian': classes.push('brightness-xian'); break
-      case 'ji': classes.push('brightness-ji'); break
-    }
-  }
-  
-  // 四化标记
-  if (star.mutagen) {
-    classes.push(`mutagen-${star.mutagen}`)
-  }
-  
+  if (star.brightness) classes.push(`brightness-${star.brightness}`)
+  if (star.mutagen) classes.push(`has-mutagen-${star.mutagen}`)
   return classes.join(' ')
 }
 </script>
 
 <style scoped>
 .palace-box {
-  background: #0f0f0f;
-  border: 1px solid #222;
-  border-radius: 8px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  cursor: pointer;
-  transition: all 0.2s;
-  min-height: 160px;
-}
-
-.palace-box:hover {
-  border-color: #333;
-  background: #121212;
-}
-
-.palace-box.is-selected {
-  border-color: #6366f1;
-  background: rgba(99, 102, 241, 0.08);
-}
-
-.palace-box.is-sanfang {
-  border-color: #8b5cf6;
-  background: rgba(139, 92, 246, 0.06);
-}
-
-.palace-box.is-duigong {
-  border-color: #06b6d4;
-  background: rgba(6, 182, 212, 0.06);
-}
-
-/* 顶部 */
-.palace-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #1a1a1a;
-}
-
-.decadal {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-}
-
-.decadal-label {
-  color: #666;
-}
-
-.decadal-stem {
-  color: #8b5cf6;
-  font-weight: 500;
-}
-
-.decadal-age {
-  color: #555;
-}
-
-.changsheng {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 3px;
-  background: #1a1a1a;
-  color: #666;
-}
-
-/* 主体 */
-.palace-body {
-  display: flex;
-  flex: 1;
-  gap: 6px;
-  padding: 4px 0;
-}
-
-.side-stars {
-  flex: 0 0 28%;
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  text-align: inherit;
+  font: inherit;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px 4px;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  cursor: pointer;
+  min-height: 168px;
+  overflow: hidden;
+  transition:
+    border-color var(--duration-normal) var(--ease-out),
+    background var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out);
 }
 
-.side-stars .star-item {
-  font-size: 10px;
-  color: #666;
+.palace-box:focus-visible {
+  box-shadow: var(--focus-ring);
 }
 
-.main-stars {
+.palace-box.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-muted);
+  box-shadow: 0 0 0 1px var(--color-primary-border);
+}
+
+.palace-box.is-sanfang {
+  border-color: var(--color-accent-purple);
+  background: rgba(157, 124, 216, 0.1);
+}
+
+.palace-box.is-duigong {
+  border-color: var(--color-accent-cyan);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.palace-box.is-flow-year {
+  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.45);
+}
+
+/* ── 星曜区：主星左上、杂曜中、辅星右上 ── */
+.stars-area {
   flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 0.85fr);
+  gap: 2px 4px;
+  align-items: start;
+  min-height: 88px;
+}
+
+.main-stars-col {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.major-star-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  line-height: 1.15;
+}
+
+.star-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e879a8;
+}
+
+.star-brightness {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.mutagen-badge {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.main-stars .star-item {
-  font-size: 13px;
-  font-weight: 500;
-  color: #e0e0e0;
+.mutagen-lu { background: #ea580c; color: #fff; }
+.mutagen-quan { background: #2563eb; color: #fff; }
+.mutagen-ke { background: #16a34a; color: #fff; }
+.mutagen-ji { background: #1f2937; color: #fca5a5; border: 1px solid #ef4444; }
+
+.brightness-miao .star-name { color: var(--color-star-miao); }
+.brightness-wang .star-name { color: var(--color-star-wang); }
+.brightness-li .star-name { color: var(--color-star-li); }
+.brightness-xian .star-name { color: var(--color-star-xian); }
+.brightness-ji .star-name { color: var(--color-star-ji); }
+
+.no-star {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
-/* 亮度颜色 */
-.brightness-miao {
-  color: #ef4444 !important;
-}
-
-.brightness-wang {
-  color: #f59e0b !important;
-}
-
-.brightness-li {
-  color: #3b82f6 !important;
-}
-
-.brightness-xian {
-  color: #444 !important;
-}
-
-.brightness-ji {
-  color: #10b981 !important;
-}
-
-/* 四化颜色 */
-.mutagen-lu {
-  color: #f59e0b !important;
-}
-
-.mutagen-quan {
-  color: #8b5cf6 !important;
-}
-
-.mutagen-ke {
-  color: #3b82f6 !important;
-}
-
-.mutagen-ji {
-  color: #ef4444 !important;
-}
-
-.brightness {
-  font-size: 9px;
-  margin-left: 2px;
-  opacity: 0.8;
-}
-
-.mutagen {
-  font-size: 9px;
-  margin-left: 2px;
-}
-
-/* 底部 */
-.palace-footer {
+.adj-stars-col,
+.minor-stars-col {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 6px;
-  border-top: 1px solid #1a1a1a;
-  font-size: 11px;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.adj-stars-col {
+  align-items: flex-start;
+  padding-top: 1px;
+}
+
+.minor-stars-col {
+  align-items: flex-end;
+}
+
+.adj-star {
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.minor-star {
+  font-size: 10px;
+  line-height: 1.25;
+  color: #94a3b8;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ── 运限标签（顶部居中） ── */
+.flow-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  min-height: 18px;
+  margin: 1px 0;
+}
+
+.tag {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.tag-year {
+  background: rgba(167, 139, 250, 0.25);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+}
+
+.tag-decadal {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.tag-age {
+  background: rgba(236, 72, 153, 0.18);
+  color: #f9a8d4;
+  border: 1px solid rgba(236, 72, 153, 0.3);
+}
+
+/* ── 底部：宫名左、运限中、干支右 ── */
+.palace-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  margin-top: auto;
 }
 
 .footer-left {
   display: flex;
-  align-items: center;
-  gap: 4px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-.branch {
-  color: #555;
+.stage-row {
+  display: flex;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--color-text-muted);
+  line-height: 1.2;
+}
+
+.boshi {
+  color: #a78bfa;
+}
+
+.changsheng {
+  color: var(--color-text-muted);
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.palace-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f472b6;
+  line-height: 1.1;
 }
 
 .marker {
   font-size: 9px;
-  padding: 1px 4px;
+  padding: 0 4px;
   border-radius: 3px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .marker.soul {
-  background: #6366f1;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
 }
 
 .marker.body {
-  background: #06b6d4;
-  color: #fff;
+  background: var(--color-accent-cyan);
+  color: var(--color-text-inverse);
 }
 
-.palace-name {
+.footer-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.limit-ages {
+  font-size: 9px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  max-width: 120px;
+  word-break: break-all;
+}
+
+.decadal-range {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.footer-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.stem-branch {
+  writing-mode: vertical-rl;
   font-size: 12px;
   font-weight: 600;
-  color: #e0e0e0;
-}
-
-.palace-stem {
-  color: #555;
+  color: #4ade80;
+  letter-spacing: 2px;
+  line-height: 1;
+  padding-bottom: 2px;
 }
 </style>

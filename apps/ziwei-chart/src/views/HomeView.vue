@@ -1,26 +1,39 @@
 <template>
   <div class="home-view">
-    <!-- 主内容区：左侧命盘，右侧输入 -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">紫微</span>
+        <div class="brand-text">
+          <h1 class="brand-title">紫微排盘</h1>
+          <p class="brand-subtitle">输入生辰，生成完整十二宫命盘</p>
+        </div>
+      </div>
+      <p v-if="chart" class="header-meta" aria-live="polite">
+        {{ chart.fiveElementsName }} · {{ chart.yearStemBranch.stem }}{{ chart.yearStemBranch.branch }}年 · {{ chart.gender }}
+      </p>
+    </header>
+
     <main class="main-content">
-      <!-- 左侧命盘 -->
-      <section class="chart-section">
-        <AstrolabeChart 
-          :chart="chart" 
+      <section class="chart-section" aria-label="命盘区域">
+        <AstrolabeChart
+          :chart="chart"
+          :loading="loading"
+          :flow-year-branch="flowYearInfo.branch"
+          :flow-year-stem="flowYearInfo.stem"
           @palace-click="handlePalaceClick"
         />
       </section>
-      
-      <!-- 右侧输入面板 -->
-      <aside class="input-panel">
-        <ChartInput 
+
+      <aside class="input-panel" aria-label="排盘设置">
+        <ChartInput
           :loading="loading"
           @submit="handleSubmit"
+          @update:flow-year="handleFlowYearChange"
         />
       </aside>
     </main>
-    
-    <!-- 宫位详情弹窗 -->
-    <PalaceDetail 
+
+    <PalaceDetail
       v-model="detailVisible"
       :palace="selectedPalace"
     />
@@ -28,9 +41,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { ElMessage } from 'element-plus'
-import { computeChart, type Chart, type Palace } from '@ziweidoushu/core'
+import { computeChart, getYearStemBranchFromYear, type Chart, type Palace } from '@ziweidoushu/core'
 import ChartInput from '../components/ChartInput.vue'
 import AstrolabeChart from '../components/AstrolabeChart.vue'
 import PalaceDetail from '../components/PalaceDetail.vue'
@@ -39,15 +52,22 @@ const loading = ref(false)
 const chart = ref<Chart | null>(null)
 const detailVisible = ref(false)
 const selectedPalace = ref<Palace | null>(null)
+const flowYear = ref(new Date().getFullYear())
 
-const handleSubmit = async (data: { date: Date; gender: '男' | '女' }) => {
+const flowYearInfo = computed(() => getYearStemBranchFromYear(flowYear.value))
+
+const handleFlowYearChange = (year: number) => {
+  flowYear.value = year
+}
+
+const handleSubmit = async (data: { date: Date; gender: '男' | '女'; flowYear: number }) => {
+  flowYear.value = data.flowYear
   loading.value = true
   try {
-    const result = computeChart({ date: data.date, gender: data.gender })
-    chart.value = result
-    ElMessage.success('排盘成功！')
-  } catch (error) {
-    ElMessage.error('排盘失败')
+    chart.value = computeChart({ date: data.date, gender: data.gender })
+    ElMessage.success('排盘成功')
+  } catch {
+    ElMessage.error('排盘失败，请检查输入后重试')
   } finally {
     loading.value = false
   }
@@ -59,31 +79,117 @@ const handlePalaceClick = (palace: Palace) => {
 }
 </script>
 
-<style>
+<style scoped>
 .home-view {
-  min-height: 100vh;
-  background: #0d0d0d;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201, 162, 39, 0.08), transparent),
+    var(--color-bg-base);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--header-height);
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: rgba(18, 21, 28, 0.85);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-muted);
+  border: 1px solid var(--color-primary-border);
+  color: var(--color-primary);
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.header-meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .main-content {
   display: flex;
-  min-height: 100vh;
+  flex: 1;
+  min-height: 0;
 }
 
 .chart-section {
   flex: 1;
-  padding: 16px;
+  padding: var(--space-4) var(--space-6);
   overflow: auto;
+  min-width: 0;
 }
 
 .input-panel {
-  width: 320px;
-  background: #141414;
-  border-left: 1px solid #222;
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--color-bg-elevated);
+  border-left: 1px solid var(--color-border-subtle);
+  overflow-y: auto;
 }
 
 @media (max-width: 1024px) {
-  .main-content { flex-direction: column; }
-  .input-panel { width: 100%; border-left: none; border-top: 1px solid #222; }
+  .app-header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .main-content {
+    flex-direction: column;
+  }
+
+  .input-panel {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .chart-section {
+    padding: var(--space-3) var(--space-4);
+  }
 }
 </style>

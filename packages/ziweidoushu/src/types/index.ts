@@ -200,17 +200,7 @@ export interface Horoscope {
   };
 }
 
-/**
- * 排盘选项
- */
-export interface ChartOptions {
-  /** 是否调整闰月（默认true） */
-  fixLeap?: boolean;
-  /** 年分界点（默认立春） */
-  yearDivide?: 'lichun' | 'zhongqi';
-  /** 流派（默认三合） */
-  school?: 'sanhe' | 'zhongzhou' | 'feixing';
-}
+// ChartOptions 见 core/chart-options.ts
 
 /**
  * 学派配置
