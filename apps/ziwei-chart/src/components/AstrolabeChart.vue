@@ -22,6 +22,7 @@
         <PalaceBox
           v-for="branch in row1"
           :key="branch"
+          :chart="chart"
           :palace="getPalaceByBranch(branch)"
           :is-selected="isSelected(branch)"
           :is-sanfang="isSanfangByBranch(branch)"
@@ -37,6 +38,7 @@
       <div class="middle-grid">
         <PalaceBox
           class="palace-chen"
+          :chart="chart"
           :palace="getPalaceByBranch('辰')"
           :is-selected="isSelected('辰')"
           :is-sanfang="isSanfangByBranch('辰')"
@@ -49,6 +51,7 @@
         />
         <PalaceBox
           class="palace-you"
+          :chart="chart"
           :palace="getPalaceByBranch('酉')"
           :is-selected="isSelected('酉')"
           :is-sanfang="isSanfangByBranch('酉')"
@@ -61,6 +64,7 @@
         />
         <PalaceBox
           class="palace-mao"
+          :chart="chart"
           :palace="getPalaceByBranch('卯')"
           :is-selected="isSelected('卯')"
           :is-sanfang="isSanfangByBranch('卯')"
@@ -73,6 +77,7 @@
         />
         <PalaceBox
           class="palace-xu"
+          :chart="chart"
           :palace="getPalaceByBranch('戌')"
           :is-selected="isSelected('戌')"
           :is-sanfang="isSanfangByBranch('戌')"
@@ -140,6 +145,7 @@
         <PalaceBox
           v-for="branch in row4"
           :key="branch"
+          :chart="chart"
           :palace="getPalaceByBranch(branch)"
           :is-selected="isSelected(branch)"
           :is-sanfang="isSanfangByBranch(branch)"

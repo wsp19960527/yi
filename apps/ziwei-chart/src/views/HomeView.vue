@@ -5,7 +5,7 @@
         <span class="brand-mark" aria-hidden="true">紫微</span>
         <div class="brand-text">
           <h1 class="brand-title">紫微排盘</h1>
-          <p class="brand-subtitle">输入生辰，生成完整十二宫命盘</p>
+          <p class="brand-subtitle">输入生辰，生成命盘与结构化解读</p>
         </div>
       </div>
       <p v-if="chart" class="header-meta" aria-live="polite">
@@ -22,13 +22,16 @@
           :flow-year-stem="flowYearInfo.stem"
           @palace-click="handlePalaceClick"
         />
+        <InterpretationPanel :result="interpretation" />
       </section>
 
       <aside class="input-panel" aria-label="排盘设置">
         <ChartInput
           :loading="loading"
+          :interpret-school="interpretSchool"
           @submit="handleSubmit"
           @update:flow-year="handleFlowYearChange"
+          @update:interpret-school="interpretSchool = $event"
         />
       </aside>
     </main>
@@ -36,6 +39,8 @@
     <PalaceDetail
       v-model="detailVisible"
       :palace="selectedPalace"
+      :chart="chart"
+      :interpret-school="interpretSchool"
     />
   </div>
 </template>
@@ -44,8 +49,10 @@
 import { ref, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { computeChart, getYearStemBranchFromYear, type Chart, type Palace } from '@ziweidoushu/core'
+import { interpretChart, type SchoolId } from '@ziweidoushu/interpretation'
 import ChartInput from '../components/ChartInput.vue'
 import AstrolabeChart from '../components/AstrolabeChart.vue'
+import InterpretationPanel from '../components/InterpretationPanel.vue'
 import PalaceDetail from '../components/PalaceDetail.vue'
 
 const loading = ref(false)
@@ -53,8 +60,14 @@ const chart = ref<Chart | null>(null)
 const detailVisible = ref(false)
 const selectedPalace = ref<Palace | null>(null)
 const flowYear = ref(new Date().getFullYear())
+const interpretSchool = ref<SchoolId>('sanhe')
 
 const flowYearInfo = computed(() => getYearStemBranchFromYear(flowYear.value))
+
+const interpretation = computed(() => {
+  if (!chart.value) return null
+  return interpretChart(chart.value, { school: interpretSchool.value })
+})
 
 const handleFlowYearChange = (year: number) => {
   flowYear.value = year

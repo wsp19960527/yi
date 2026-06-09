@@ -1,0 +1,218 @@
+[
+  {
+    "id": "wu-peifu",
+    "source": {
+      "book": "紫微斗数 简体",
+      "title": "吴佩孚上将命造",
+      "note": "甲戌年三月初七日辰时，水二局，命宫子武曲天府"
+    },
+    "birth": {
+      "calendar": "lunar",
+      "year": 1874,
+      "month": 3,
+      "day": 7,
+      "hour": 8,
+      "gender": "男"
+    },
+    "expect": {
+      "yearStemBranch": "甲戌",
+      "fiveElementsName": "水二局",
+      "soulBranch": "子",
+      "soulMajorStars": ["武曲", "天府"],
+      "summaryKeywords": ["武曲", "天府"],
+      "patterns": { "sanhe": [], "lingdonglai": [] },
+      "topicKeywords": { "career": ["事业"] },
+      "ragExpect": {
+        "keywords": ["武曲", "天府"],
+        "limit": 5,
+        "minKeywordHits": 1
+      }
+    }
+  },
+  {
+    "id": "xu-zengsheng-case1",
+    "source": {
+      "book": "徐曾生紫微斗数命运分析(1)",
+      "title": "命例一 丁未男命",
+      "note": "命宫寅武曲天相，书中论紫府朝垣"
+    },
+    "birth": {
+      "calendar": "lunar",
+      "year": 1967,
+      "month": 2,
+      "day": 10,
+      "hour": 2,
+      "gender": "男"
+    },
+    "expect": {
+      "yearStemBranch": "丁未",
+      "fiveElementsName": "金四局",
+      "soulBranch": "寅",
+      "soulMajorStars": ["武曲", "天相"],
+      "patterns": { "sanhe": [], "lingdonglai": ["紫府朝垣"] },
+      "palaceChecks": [
+        { "name": "兄弟宫", "branch": "丑", "containsStars": ["巨门"] },
+        { "name": "财帛宫", "branch": "戌", "containsStars": ["天府"] },
+        { "name": "夫妻宫", "branch": "子", "containsStars": ["贪狼"] }
+      ],
+      "ragExpect": {
+        "keywords": ["紫府朝垣", "武曲"],
+        "limit": 5,
+        "minKeywordHits": 1
+      }
+    }
+  },
+  {
+    "id": "xu-zengsheng-case2",
+    "source": {
+      "book": "徐曾生紫微斗数命运分析(1)",
+      "title": "命例二 甲辰二月十八丑时",
+      "note": "火六局，命宫寅贪狼，三合杀破狼"
+    },
+    "birth": {
+      "calendar": "lunar",
+      "year": 1964,
+      "month": 2,
+      "day": 18,
+      "hour": 2,
+      "gender": "女"
+    },
+    "expect": {
+      "yearStemBranch": "甲辰",
+      "fiveElementsName": "火六局",
+      "soulBranch": "寅",
+      "soulMajorStars": ["贪狼"],
+      "patterns": { "sanhe": ["杀破狼"], "lingdonglai": ["杀破狼"] },
+      "summaryKeywords": ["贪狼"],
+      "topicKeywords": { "marriage": ["感情"] },
+      "ragExpect": {
+        "keywords": ["贪狼", "杀破狼"],
+        "limit": 5,
+        "minKeywordHits": 1
+      }
+    }
+  },
+  {
+    "id": "lingdonglai-1837",
+    "source": {
+      "book": "紫微斗数大全-令东来",
+      "title": "公历1837-09-02 阴男金四局",
+      "note": "命宫卯天府"
+    },
+    "birth": {
+      "calendar": "solar",
+      "year": 1837,
+      "month": 9,
+      "day": 2,
+      "hour": 11,
+      "minute": 59,
+      "gender": "男"
+    },
+    "expect": {
+      "yearStemBranch": "丁酉",
+      "fiveElementsName": "金四局",
+      "soulBranch": "卯",
+      "soulMajorStars": ["天府"],
+      "patterns": { "lingdonglai": [] },
+      "ragExpect": {
+        "keywords": ["天府"],
+        "limit": 5,
+        "minKeywordHits": 1
+      }
+    }
+  },
+  {
+    "id": "lingdonglai-1946",
+    "source": {
+      "book": "紫微斗数大全-令东来",
+      "title": "公历1946-09-13 阳男",
+      "note": "土五局，命宫丑，命主巨门，身宫巳"
+    },
+    "birth": {
+      "calendar": "solar",
+      "year": 1946,
+      "month": 9,
+      "day": 13,
+      "hour": 16,
+      "minute": 12,
+      "gender": "男"
+    },
+    "expect": {
+      "yearStemBranch": "丙戌",
+      "fiveElementsName": "土五局",
+      "soulBranch": "丑",
+      "soulMajorStars": ["天相"],
+      "soulMaster": "巨门",
+      "patterns": { "sanhe": [], "lingdonglai": [] },
+      "ragExpect": {
+        "keywords": ["天相"],
+        "limit": 5,
+        "minKeywordHits": 1
+      }
+    }
+  },
+  {
+    "id": "lingdonglai-1983",
+    "source": {
+      "book": "紫微斗数大全-令东来",
+      "title": "公历1983-08-19 阴男",
+      "note": "土五局，命宫巳，命主武曲，田宅紫府同宫"
+    },
+    "birth": {
+      "calendar": "solar",
+      "year": 1983,
+      "month": 8,
+      "day": 19,
+      "hour": 6,
+      "minute": 1,
+      "gender": "男"
+    },
+    "expect": {
+      "yearStemBranch": "癸亥",
+      "fiveElementsName": "土五局",
+      "soulBranch": "巳",
+      "soulMajorStars": ["太阳"],
+      "soulMaster": "武曲",
+      "patterns": { "sanhe": ["紫府同宫"], "lingdonglai": ["紫府同宫"] },
+      "palaceChecks": [
+        { "name": "田宅宫", "branch": "申", "containsStars": ["紫微", "天府"] }
+      ],
+      "ragExpect": {
+        "keywords": ["紫微", "天府"],
+        "limit": 5,
+        "minKeywordHits": 1
+      }
+    }
+  },
+  {
+    "id": "dengxiaoping-1904",
+    "source": {
+      "book": "大德山人-紫微斗数精成（上下编） (1)",
+      "title": "邓小平 1904年七月十二日子时",
+      "note": "书中紫府朝垣格举例，命宫申廉贞"
+    },
+    "birth": {
+      "calendar": "lunar",
+      "year": 1904,
+      "month": 7,
+      "day": 12,
+      "hour": 0,
+      "gender": "男"
+    },
+    "expect": {
+      "yearStemBranch": "甲辰",
+      "fiveElementsName": "金四局",
+      "soulBranch": "申",
+      "soulMajorStars": ["廉贞"],
+      "patterns": { "sanhe": [], "lingdonglai": ["紫府朝垣"] },
+      "palaceChecks": [
+        { "name": "官禄宫", "branch": "子", "containsStars": ["武曲", "天府"] }
+      ],
+      "ragExpect": {
+        "keywords": ["紫府朝垣", "廉贞"],
+        "limit": 5,
+        "minKeywordHits": 1
+      }
+    }
+  }
+]

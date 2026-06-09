@@ -8,22 +8,12 @@
         日期类型
       </span>
       <div class="type-toggle" role="group" aria-labelledby="date-type-label">
-        <button
-          type="button"
-          class="toggle-btn"
-          :class="{ active: dateType === 'solar' }"
-          :aria-pressed="dateType === 'solar'"
-          @click="dateType = 'solar'"
-        >
+        <button type="button" class="toggle-btn" :class="{ active: dateType === 'solar' }"
+          :aria-pressed="dateType === 'solar'" @click="dateType = 'solar'">
           阳历
         </button>
-        <button
-          type="button"
-          class="toggle-btn"
-          :class="{ active: dateType === 'lunar' }"
-          :aria-pressed="dateType === 'lunar'"
-          @click="dateType = 'lunar'"
-        >
+        <button type="button" class="toggle-btn" :class="{ active: dateType === 'lunar' }"
+          :aria-pressed="dateType === 'lunar'" @click="dateType = 'lunar'">
           农历
         </button>
       </div>
@@ -43,19 +33,9 @@
         <span class="required" aria-hidden="true">*</span>
         生日
       </label>
-      <input
-        id="birth-date"
-        v-model="birthDate"
-        type="text"
-        inputmode="numeric"
-        class="text-input"
-        :class="{ 'has-error': dateError }"
-        placeholder="19950624"
-        maxlength="8"
-        aria-describedby="birth-date-hint birth-date-error"
-        :aria-invalid="!!dateError"
-        @blur="validateDate"
-      />
+      <input id="birth-date" v-model="birthDate" type="text" inputmode="numeric" class="text-input"
+        :class="{ 'has-error': dateError }" placeholder="19950624" maxlength="8"
+        aria-describedby="birth-date-hint birth-date-error" :aria-invalid="!!dateError" @blur="validateDate" />
       <p id="birth-date-hint" class="field-hint">
         {{ dateType === 'lunar' ? '农历 YYYYMMDD，例如 19980918 表示农历九月十八' : '阳历 YYYYMMDD，例如 19950624' }}
       </p>
@@ -93,27 +73,26 @@
     </div>
 
     <div class="form-row">
+      <label class="form-label" for="interpret-school">解盘流派</label>
+      <div class="select-wrapper">
+        <select id="interpret-school" v-model="interpretSchool" class="select-input"
+          aria-describedby="interpret-school-hint">
+          <option value="sanhe">三合派</option>
+          <option value="feixing">飞星派</option>
+          <option value="lingdonglai">令东来格局</option>
+        </select>
+      </div>
+      <p id="interpret-school-hint" class="field-hint">切换流派将重新生成解读，同一页面仅展示一种流派</p>
+    </div>
+
+    <div class="form-row">
       <label class="form-label" for="flow-year">流年</label>
-      <input
-        id="flow-year"
-        v-model.number="flowYear"
-        type="number"
-        class="text-input"
-        min="1900"
-        max="2100"
-        aria-describedby="flow-year-hint"
-        @change="emitFlowYear"
-      />
+      <input id="flow-year" v-model.number="flowYear" type="number" class="text-input" min="1900" max="2100"
+        aria-describedby="flow-year-hint" @change="emitFlowYear" />
       <p id="flow-year-hint" class="field-hint">查看该年流年所在宫位（默认当前年）</p>
     </div>
 
-    <button
-      type="button"
-      class="submit-btn"
-      :disabled="loading"
-      :aria-busy="loading"
-      @click="handleSubmit"
-    >
+    <button type="button" class="submit-btn" :disabled="loading" :aria-busy="loading" @click="handleSubmit">
       <span v-if="loading" class="spinner" aria-hidden="true"></span>
       {{ loading ? '排盘中…' : '开始排盘' }}
     </button>
@@ -131,26 +110,42 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import {
   resolveBirthDate,
   validateLunarYmd,
   validateSolarYmd,
   type BirthCalendar
 } from '@ziweidoushu/core'
+import type { SchoolId } from '@ziweidoushu/interpretation'
 
 const emit = defineEmits<{
   submit: [data: { date: Date; gender: '男' | '女'; flowYear: number; calendar: BirthCalendar }]
   'update:flowYear': [year: number]
+  'update:interpretSchool': [school: SchoolId]
 }>()
 
-defineProps<{ loading?: boolean }>()
+const props = defineProps<{
+  loading?: boolean
+  interpretSchool?: SchoolId
+}>()
 
-const dateType = ref<BirthCalendar>('solar')
-const birthDate = ref('19950624')
+const interpretSchool = ref<SchoolId>(props.interpretSchool ?? 'sanhe')
+
+watch(
+  () => props.interpretSchool,
+  (v) => {
+    if (v) interpretSchool.value = v
+  }
+)
+
+watch(interpretSchool, (v) => emit('update:interpretSchool', v))
+
+const dateType = ref<BirthCalendar>('lunar')
+const birthDate = ref('19980918')
 const isLeapMonth = ref(false)
 const hourIndex = ref(10)
-const gender = ref<'男' | '女'>('男')
+const gender = ref<'男' | '女'>('女')
 const flowYear = ref(new Date().getFullYear())
 const dateError = ref('')
 
@@ -487,7 +482,9 @@ const handleSubmit = () => {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

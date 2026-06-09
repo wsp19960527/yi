@@ -3,7 +3,7 @@
     "baseUrl": ".",
     "paths": {
       "@ziweidoushu/*": ["packages/ziweidoushu/src/*"],
-      // "@utils/*": ["packages/utils/src/*"]
+      "@ziweidoushu/interpretation": ["packages/ziwei-interpretation/src/index.ts"]
     }
   }
 }

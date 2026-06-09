@@ -1,0 +1,1220 @@
+{
+  "generatedAt": "2026-06-09 15:38:07",
+  "mode": "structured",
+  "layout": "one-file-per-book",
+  "model": "structured-extractor-v1",
+  "bookCount": 15,
+  "totalChapters": 212,
+  "books": [
+    {
+      "bookFile": "蔡明宏-紫微斗数误（悟）我十八年（高清版）.md",
+      "bookTitle": "蔡明宏-紫微斗数误（悟）我十八年（高清版）",
+      "bookSlug": "蔡明宏-紫微斗数误-悟-我十八年-高清版",
+      "noteFile": "蔡明宏-紫微斗数误-悟-我十八年-高清版.md",
+      "chapterCount": 6,
+      "totalChars": 511047,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 44156
+        },
+        {
+          "index": 2,
+          "title": "第一章 来自星空的信息",
+          "charCount": 56300
+        },
+        {
+          "index": 3,
+          "title": "第二章 日月星辰寄情天地",
+          "charCount": 204031
+        },
+        {
+          "index": 4,
+          "title": "第三章 誰與我相遇在今生",
+          "charCount": 46891
+        },
+        {
+          "index": 5,
+          "title": "第四章 關注你生命的眼神",
+          "charCount": 70816
+        },
+        {
+          "index": 6,
+          "title": "第五章命運里程在何處立碑",
+          "charCount": 88760
+        }
+      ]
+    },
+    {
+      "bookFile": "大德山人-紫微斗数精成（上下编） (1).md",
+      "bookTitle": "大德山人-紫微斗数精成（上下编） (1)",
+      "bookSlug": "大德山人-紫微斗数精成-上下编-1",
+      "noteFile": "大德山人-紫微斗数精成-上下编-1.md",
+      "chapterCount": 16,
+      "totalChars": 947366,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 34073
+        },
+        {
+          "index": 2,
+          "title": "第二章 紫微斗数排盘方法 第一节 斗数出生年月日时的推算规则",
+          "charCount": 154023
+        },
+        {
+          "index": 3,
+          "title": "第三章 紫微斗数术语解释",
+          "charCount": 4020
+        },
+        {
+          "index": 4,
+          "title": "第四章 斗数诸星分级及分类",
+          "charCount": 2447
+        },
+        {
+          "index": 5,
+          "title": "第五章 斗数人事十二宫的意义",
+          "charCount": 5135
+        },
+        {
+          "index": 6,
+          "title": "第六章 紫微斗数的分析推演",
+          "charCount": 60334
+        },
+        {
+          "index": 7,
+          "title": "第七章 论女命",
+          "charCount": 4203
+        },
+        {
+          "index": 8,
+          "title": "第八章 诸星落命宫参断",
+          "charCount": 168827
+        },
+        {
+          "index": 9,
+          "title": "第九章 诸星落诸宫参断",
+          "charCount": 160299
+        },
+        {
+          "index": 10,
+          "title": "第十章 后天运势——岁限的分析推断",
+          "charCount": 42274
+        },
+        {
+          "index": 11,
+          "title": "第十一章 命例推演",
+          "charCount": 94151
+        },
+        {
+          "index": 12,
+          "title": "第十二章 预测灾厄",
+          "charCount": 10615
+        },
+        {
+          "index": 13,
+          "title": "第十三章 八卦卦位应用简介",
+          "charCount": 3487
+        },
+        {
+          "index": 14,
+          "title": "第十四章 四化论断法详释",
+          "charCount": 93875
+        },
+        {
+          "index": 15,
+          "title": "第十五章",
+          "charCount": 38299
+        },
+        {
+          "index": 16,
+          "title": "第十六章 略谈趋吉避凶及解灾",
+          "charCount": 71005
+        }
+      ]
+    },
+    {
+      "bookFile": "刘金府先生象数心学紫微斗数札.md",
+      "bookTitle": "刘金府先生象数心学紫微斗数札",
+      "bookSlug": "刘金府先生象数心学紫微斗数札",
+      "noteFile": "刘金府先生象数心学紫微斗数札.md",
+      "chapterCount": 1,
+      "totalChars": 304839,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 304837
+        }
+      ]
+    },
+    {
+      "bookFile": "陆斌兆紫微斗数斗数讲义评注.md",
+      "bookTitle": "陆斌兆紫微斗数斗数讲义评注",
+      "bookSlug": "陆斌兆紫微斗数斗数讲义评注",
+      "noteFile": "陆斌兆紫微斗数斗数讲义评注.md",
+      "chapterCount": 1,
+      "totalChars": 194019,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 194017
+        }
+      ]
+    },
+    {
+      "bookFile": "陆在田-紫微斗数股票战略.md",
+      "bookTitle": "陆在田-紫微斗数股票战略",
+      "bookSlug": "陆在田-紫微斗数股票战略",
+      "noteFile": "陆在田-紫微斗数股票战略.md",
+      "chapterCount": 58,
+      "totalChars": 249403,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 3464
+        },
+        {
+          "index": 2,
+          "title": "第六部分：",
+          "charCount": 415
+        },
+        {
+          "index": 3,
+          "title": "第一部份",
+          "charCount": 832
+        },
+        {
+          "index": 4,
+          "title": "第一章 紫微斗數 對投資股票的啟示",
+          "charCount": 2424
+        },
+        {
+          "index": 5,
+          "title": "第二部份",
+          "charCount": 4706
+        },
+        {
+          "index": 6,
+          "title": "第四章 太陽 入 命 宮 的 投 資 特 色",
+          "charCount": 1057
+        },
+        {
+          "index": 7,
+          "title": "第五章 武曲 入命 宫的 投資 特色",
+          "charCount": 1894
+        },
+        {
+          "index": 8,
+          "title": "第六章 天同 入命 宫的 投資 特色",
+          "charCount": 3806
+        },
+        {
+          "index": 9,
+          "title": "第八章 天府 入 命 宫 的 投 资 特 色",
+          "charCount": 2301
+        },
+        {
+          "index": 10,
+          "title": "第十章貪狼入命宮的投資特色",
+          "charCount": 1222
+        },
+        {
+          "index": 11,
+          "title": "第十一章 巨門 入命宮 的投資 特色",
+          "charCount": 5635
+        },
+        {
+          "index": 12,
+          "title": "第十六章",
+          "charCount": 5871
+        },
+        {
+          "index": 13,
+          "title": "第二十章太陽的股票買賣宜忌",
+          "charCount": 527
+        },
+        {
+          "index": 14,
+          "title": "第二十二章 天同的股票買賣宜忌",
+          "charCount": 1718
+        },
+        {
+          "index": 15,
+          "title": "第二十七章 巨門的股票 賣宜忌",
+          "charCount": 571
+        },
+        {
+          "index": 16,
+          "title": "第二十九章 天梁的股票買賣宜忌",
+          "charCount": 709
+        },
+        {
+          "index": 17,
+          "title": "第三十一章 破軍的股票買賣宜忌",
+          "charCount": 9117
+        },
+        {
+          "index": 18,
+          "title": "第三十四章 紫微的合夥人",
+          "charCount": 3458
+        },
+        {
+          "index": 19,
+          "title": "第三十七章 武曲的合夥人",
+          "charCount": 1771
+        },
+        {
+          "index": 20,
+          "title": "第三十九章 廉貞的合夥人",
+          "charCount": 1465
+        },
+        {
+          "index": 21,
+          "title": "第四十一章 太陰的合夥人",
+          "charCount": 5050
+        },
+        {
+          "index": 22,
+          "title": "第四十三章 巨門的合夥人",
+          "charCount": 2326
+        },
+        {
+          "index": 23,
+          "title": "第四十六章 七殺的合夥人",
+          "charCount": 791
+        },
+        {
+          "index": 24,
+          "title": "第四十七章 破軍的合夥人",
+          "charCount": 1241
+        },
+        {
+          "index": 25,
+          "title": "第五部份",
+          "charCount": 8679
+        },
+        {
+          "index": 26,
+          "title": "第五十九章 巳亥宮天機守命",
+          "charCount": 492
+        },
+        {
+          "index": 27,
+          "title": "第六十章 子午宮太陽守命",
+          "charCount": 1116
+        },
+        {
+          "index": 28,
+          "title": "第六十二章 寅申宮太陽巨門守命",
+          "charCount": 525
+        },
+        {
+          "index": 29,
+          "title": "第六十三章 卯酉宮太陽天梁守命",
+          "charCount": 677
+        },
+        {
+          "index": 30,
+          "title": "第六十四章 辰戌 宮太陽 守命",
+          "charCount": 605
+        },
+        {
+          "index": 31,
+          "title": "第六十五章 巳亥宮太陽守命",
+          "charCount": 583
+        },
+        {
+          "index": 32,
+          "title": "第六十六章 子午宮武曲天府守命",
+          "charCount": 3921
+        },
+        {
+          "index": 33,
+          "title": "第七十五章 卯酉宮天同守命",
+          "charCount": 1108
+        },
+        {
+          "index": 34,
+          "title": "第七十八章 子午宮廉貞天相守命",
+          "charCount": 389
+        },
+        {
+          "index": 35,
+          "title": "第七十九章 丑未宫廉貞七殺守命",
+          "charCount": 588
+        },
+        {
+          "index": 36,
+          "title": "第八十一章 卯酉宮廉貞破軍守命",
+          "charCount": 1272
+        },
+        {
+          "index": 37,
+          "title": "第八十五章 卯酉宮天府守命",
+          "charCount": 539
+        },
+        {
+          "index": 38,
+          "title": "第八十七章 卯酉宮太陰坐命",
+          "charCount": 379
+        },
+        {
+          "index": 39,
+          "title": "第八十八章辰戌宮太陰守命",
+          "charCount": 621
+        },
+        {
+          "index": 40,
+          "title": "第九十章 子午宮貪狼守命",
+          "charCount": 531
+        },
+        {
+          "index": 41,
+          "title": "第九十二章 辰戌 宮 貪 狼 守 命",
+          "charCount": 343
+        },
+        {
+          "index": 42,
+          "title": "第九十三章 子午宮巨門守命",
+          "charCount": 561
+        },
+        {
+          "index": 43,
+          "title": "第九十五章 巳亥宮巨門守命",
+          "charCount": 598
+        },
+        {
+          "index": 44,
+          "title": "第九十七章 卯酉宮天相守命",
+          "charCount": 588
+        },
+        {
+          "index": 45,
+          "title": "第九十九章 子午宮天梁守命",
+          "charCount": 874
+        },
+        {
+          "index": 46,
+          "title": "第一百零二章 子午宮七殺守命",
+          "charCount": 556
+        },
+        {
+          "index": 47,
+          "title": "第一百零四章 辰戌宮七殺守命",
+          "charCount": 330
+        },
+        {
+          "index": 48,
+          "title": "第一百零五章 子午宮破軍守命",
+          "charCount": 588
+        },
+        {
+          "index": 49,
+          "title": "第一百零七章 辰戌 宫破 軍守 命",
+          "charCount": 265
+        },
+        {
+          "index": 50,
+          "title": "第六部份",
+          "charCount": 3546
+        },
+        {
+          "index": 51,
+          "title": "第一百一十章",
+          "charCount": 1143
+        },
+        {
+          "index": 52,
+          "title": "第一百一十一章 勤力是金",
+          "charCount": 2303
+        },
+        {
+          "index": 53,
+          "title": "第一百一十三章 股票買賣要計劃週詳",
+          "charCount": 3858
+        },
+        {
+          "index": 54,
+          "title": "第一百一十七章",
+          "charCount": 998
+        },
+        {
+          "index": 55,
+          "title": "第一百一十八章",
+          "charCount": 1179
+        },
+        {
+          "index": 56,
+          "title": "第一百一十九章 要有高度自律精神",
+          "charCount": 1180
+        },
+        {
+          "index": 57,
+          "title": "第一百二十章 先穩守後進攻，你做得到嗎？",
+          "charCount": 6485
+        },
+        {
+          "index": 58,
+          "title": "第一百二十六章",
+          "charCount": 138527
+        }
+      ]
+    },
+    {
+      "bookFile": "天翼术数研究中心-紫微斗数初级讲义.md",
+      "bookTitle": "天翼术数研究中心-紫微斗数初级讲义",
+      "bookSlug": "天翼术数研究中心-紫微斗数初级讲义",
+      "noteFile": "天翼术数研究中心-紫微斗数初级讲义.md",
+      "chapterCount": 9,
+      "totalChars": 83221,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "第一课",
+          "charCount": 3240
+        },
+        {
+          "index": 2,
+          "title": "第二课",
+          "charCount": 27631
+        },
+        {
+          "index": 3,
+          "title": "第三课",
+          "charCount": 18332
+        },
+        {
+          "index": 4,
+          "title": "第四课",
+          "charCount": 16836
+        },
+        {
+          "index": 5,
+          "title": "第五课",
+          "charCount": 3882
+        },
+        {
+          "index": 6,
+          "title": "第六课",
+          "charCount": 1717
+        },
+        {
+          "index": 7,
+          "title": "第六课",
+          "charCount": 1326
+        },
+        {
+          "index": 8,
+          "title": "第七课",
+          "charCount": 3001
+        },
+        {
+          "index": 9,
+          "title": "第八课",
+          "charCount": 7108
+        }
+      ]
+    },
+    {
+      "bookFile": "徐曾生紫微斗数命运分析(1).md",
+      "bookTitle": "徐曾生紫微斗数命运分析(1)",
+      "bookSlug": "徐曾生紫微斗数命运分析-1",
+      "noteFile": "徐曾生紫微斗数命运分析-1.md",
+      "chapterCount": 34,
+      "totalChars": 274298,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 4486
+        },
+        {
+          "index": 2,
+          "title": "第0章如何學好紫微斗數",
+          "charCount": 5844
+        },
+        {
+          "index": 3,
+          "title": "第一章 紫微斗數命理學的組織架構",
+          "charCount": 16500
+        },
+        {
+          "index": 4,
+          "title": "第三章認識命盤十二人事宮",
+          "charCount": 4103
+        },
+        {
+          "index": 5,
+          "title": "第四章 解讀命盤祕密的基本認識",
+          "charCount": 5222
+        },
+        {
+          "index": 6,
+          "title": "第五章 宮位和人之個性的關係",
+          "charCount": 2970
+        },
+        {
+          "index": 7,
+          "title": "第六章何謂立向",
+          "charCount": 3984
+        },
+        {
+          "index": 8,
+          "title": "第七章 斗數符號和人生事件",
+          "charCount": 4798
+        },
+        {
+          "index": 9,
+          "title": "第八章 六親對待關係",
+          "charCount": 4725
+        },
+        {
+          "index": 10,
+          "title": "第九章 五行和星宿的廟陷利旺",
+          "charCount": 4636
+        },
+        {
+          "index": 11,
+          "title": "第十章 星宿組合對運勢的影響",
+          "charCount": 5737
+        },
+        {
+          "index": 12,
+          "title": "第十一章格局精解",
+          "charCount": 30043
+        },
+        {
+          "index": 13,
+          "title": "第十一章 天干和四化星的關係",
+          "charCount": 1788
+        },
+        {
+          "index": 14,
+          "title": "第十三章 四化星入門",
+          "charCount": 25664
+        },
+        {
+          "index": 15,
+          "title": "第十四章 四化星的應用",
+          "charCount": 6553
+        },
+        {
+          "index": 16,
+          "title": "第十五章 忌星的涵義",
+          "charCount": 2220
+        },
+        {
+          "index": 17,
+          "title": "第十六章運勢流轉",
+          "charCount": 5993
+        },
+        {
+          "index": 18,
+          "title": "第十七章 化出與化入之別",
+          "charCount": 4421
+        },
+        {
+          "index": 19,
+          "title": "第十八章 天地人的觀念",
+          "charCount": 3425
+        },
+        {
+          "index": 20,
+          "title": "第十九章四化對運勢的影響",
+          "charCount": 10247
+        },
+        {
+          "index": 21,
+          "title": "第二十章 斗數命局的平衡",
+          "charCount": 4955
+        },
+        {
+          "index": 22,
+          "title": "第二十一章如何解命盤",
+          "charCount": 8974
+        },
+        {
+          "index": 23,
+          "title": "第二十一章氣運流動說",
+          "charCount": 4998
+        },
+        {
+          "index": 24,
+          "title": "第二十三章 命限化忌構成的角度",
+          "charCount": 10891
+        },
+        {
+          "index": 25,
+          "title": "第二十四章 談事件應驗時間",
+          "charCount": 3296
+        },
+        {
+          "index": 26,
+          "title": "第二十五章 四化飛星活用例解",
+          "charCount": 12225
+        },
+        {
+          "index": 27,
+          "title": "第二十六章從星性看事業適性",
+          "charCount": 6362
+        },
+        {
+          "index": 28,
+          "title": "第二十七章 由命盤看創業運",
+          "charCount": 4662
+        },
+        {
+          "index": 29,
+          "title": "第二十八章 十二宮對事業、財運的影響",
+          "charCount": 7926
+        },
+        {
+          "index": 30,
+          "title": "第二十九章推算婚姻的波動",
+          "charCount": 17540
+        },
+        {
+          "index": 31,
+          "title": "第二十章如何推斷適婚年",
+          "charCount": 5145
+        },
+        {
+          "index": 32,
+          "title": "第二十一章如何推算推流年運",
+          "charCount": 8782
+        },
+        {
+          "index": 33,
+          "title": "第三十一章 命運曲線",
+          "charCount": 20124
+        },
+        {
+          "index": 34,
+          "title": "第二十二章 結語",
+          "charCount": 4460
+        }
+      ]
+    },
+    {
+      "bookFile": "许铨仁紫微斗数命理学手敲.md",
+      "bookTitle": "许铨仁紫微斗数命理学手敲",
+      "bookSlug": "许铨仁紫微斗数命理学手敲",
+      "noteFile": "许铨仁紫微斗数命理学手敲.md",
+      "chapterCount": 1,
+      "totalChars": 94710,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 94701
+        }
+      ]
+    },
+    {
+      "bookFile": "张开卷-紫微斗数命理研究上册.md",
+      "bookTitle": "张开卷-紫微斗数命理研究上册",
+      "bookSlug": "张开卷-紫微斗数命理研究上册",
+      "noteFile": "张开卷-紫微斗数命理研究上册.md",
+      "chapterCount": 36,
+      "totalChars": 143835,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 24964
+        },
+        {
+          "index": 2,
+          "title": "第四十七章 命術醫語",
+          "charCount": 1960
+        },
+        {
+          "index": 3,
+          "title": "第二章",
+          "charCount": 492
+        },
+        {
+          "index": 4,
+          "title": "第三章",
+          "charCount": 367
+        },
+        {
+          "index": 5,
+          "title": "第四章",
+          "charCount": 375
+        },
+        {
+          "index": 6,
+          "title": "第二十五章某甲命盤全式）",
+          "charCount": 1630
+        },
+        {
+          "index": 7,
+          "title": "第五章",
+          "charCount": 13812
+        },
+        {
+          "index": 8,
+          "title": "第七章起紫微",
+          "charCount": 2184
+        },
+        {
+          "index": 9,
+          "title": "第八章",
+          "charCount": 741
+        },
+        {
+          "index": 10,
+          "title": "第九章起天府",
+          "charCount": 2287
+        },
+        {
+          "index": 11,
+          "title": "第十章",
+          "charCount": 7823
+        },
+        {
+          "index": 12,
+          "title": "第十一章",
+          "charCount": 4811
+        },
+        {
+          "index": 13,
+          "title": "第十二章",
+          "charCount": 465
+        },
+        {
+          "index": 14,
+          "title": "第十二章",
+          "charCount": 11309
+        },
+        {
+          "index": 15,
+          "title": "第十三章",
+          "charCount": 562
+        },
+        {
+          "index": 16,
+          "title": "第十三章",
+          "charCount": 453
+        },
+        {
+          "index": 17,
+          "title": "第十三章",
+          "charCount": 942
+        },
+        {
+          "index": 18,
+          "title": "第十三章",
+          "charCount": 260
+        },
+        {
+          "index": 19,
+          "title": "第十四章",
+          "charCount": 782
+        },
+        {
+          "index": 20,
+          "title": "第十四章",
+          "charCount": 268
+        },
+        {
+          "index": 21,
+          "title": "第十五章",
+          "charCount": 206
+        },
+        {
+          "index": 22,
+          "title": "第十五章",
+          "charCount": 8997
+        },
+        {
+          "index": 23,
+          "title": "第十六章",
+          "charCount": 278
+        },
+        {
+          "index": 24,
+          "title": "第十六章",
+          "charCount": 1362
+        },
+        {
+          "index": 25,
+          "title": "第十七章",
+          "charCount": 289
+        },
+        {
+          "index": 26,
+          "title": "第十八章",
+          "charCount": 306
+        },
+        {
+          "index": 27,
+          "title": "第十九章",
+          "charCount": 643
+        },
+        {
+          "index": 28,
+          "title": "第二十章起大限",
+          "charCount": 347
+        },
+        {
+          "index": 29,
+          "title": "第二十章起大限",
+          "charCount": 9534
+        },
+        {
+          "index": 30,
+          "title": "第二十一章",
+          "charCount": 15622
+        },
+        {
+          "index": 31,
+          "title": "第二十二章",
+          "charCount": 4668
+        },
+        {
+          "index": 32,
+          "title": "第二十三章 安流年歲前諸辰",
+          "charCount": 330
+        },
+        {
+          "index": 33,
+          "title": "第二十三章",
+          "charCount": 10927
+        },
+        {
+          "index": 34,
+          "title": "第二十四章",
+          "charCount": 10220
+        },
+        {
+          "index": 35,
+          "title": "第二十五章命盤全式",
+          "charCount": 1175
+        },
+        {
+          "index": 36,
+          "title": "第二十六章",
+          "charCount": 382
+        }
+      ]
+    },
+    {
+      "bookFile": "张开卷-紫微斗数命理研究下册.md",
+      "bookTitle": "张开卷-紫微斗数命理研究下册",
+      "bookSlug": "张开卷-紫微斗数命理研究下册",
+      "noteFile": "张开卷-紫微斗数命理研究下册.md",
+      "chapterCount": 26,
+      "totalChars": 103488,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "第二十六章",
+          "charCount": 86299
+        },
+        {
+          "index": 2,
+          "title": "第二十七章術語須知",
+          "charCount": 1029
+        },
+        {
+          "index": 3,
+          "title": "第二十八章",
+          "charCount": 223
+        },
+        {
+          "index": 4,
+          "title": "第二十八章觀星四要",
+          "charCount": 379
+        },
+        {
+          "index": 5,
+          "title": "第二十九章觀方十喻",
+          "charCount": 378
+        },
+        {
+          "index": 6,
+          "title": "第三十章觀格局八法",
+          "charCount": 629
+        },
+        {
+          "index": 7,
+          "title": "第三十一章",
+          "charCount": 1164
+        },
+        {
+          "index": 8,
+          "title": "第三十二章觀命身要指",
+          "charCount": 654
+        },
+        {
+          "index": 9,
+          "title": "第三十三章",
+          "charCount": 786
+        },
+        {
+          "index": 10,
+          "title": "第三十四章觀斗君月令要指",
+          "charCount": 502
+        },
+        {
+          "index": 11,
+          "title": "第三十五章",
+          "charCount": 277
+        },
+        {
+          "index": 12,
+          "title": "第三十五章",
+          "charCount": 724
+        },
+        {
+          "index": 13,
+          "title": "第三十五章",
+          "charCount": 1698
+        },
+        {
+          "index": 14,
+          "title": "第三十五章",
+          "charCount": 796
+        },
+        {
+          "index": 15,
+          "title": "第三十六章",
+          "charCount": 212
+        },
+        {
+          "index": 16,
+          "title": "第三十六章",
+          "charCount": 517
+        },
+        {
+          "index": 17,
+          "title": "第三十七章",
+          "charCount": 566
+        },
+        {
+          "index": 18,
+          "title": "第三十八章諸星見子女宮吉凶",
+          "charCount": 240
+        },
+        {
+          "index": 19,
+          "title": "第三十八章",
+          "charCount": 449
+        },
+        {
+          "index": 20,
+          "title": "第三十八章諸星見子女宮吉凶",
+          "charCount": 514
+        },
+        {
+          "index": 21,
+          "title": "第三十九章",
+          "charCount": 644
+        },
+        {
+          "index": 22,
+          "title": "第四十一章",
+          "charCount": 222
+        },
+        {
+          "index": 23,
+          "title": "第四十四章",
+          "charCount": 449
+        },
+        {
+          "index": 24,
+          "title": "第四十五章",
+          "charCount": 225
+        },
+        {
+          "index": 25,
+          "title": "第四十六章",
+          "charCount": 341
+        },
+        {
+          "index": 26,
+          "title": "第四十七章命術醫語",
+          "charCount": 1578
+        }
+      ]
+    },
+    {
+      "bookFile": "朱云山-紫微斗数南北派断诀.md",
+      "bookTitle": "朱云山-紫微斗数南北派断诀",
+      "bookSlug": "朱云山-紫微斗数南北派断诀",
+      "noteFile": "朱云山-紫微斗数南北派断诀.md",
+      "chapterCount": 1,
+      "totalChars": 303970,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 303968
+        }
+      ]
+    },
+    {
+      "bookFile": "紫微白娘子喊你来龙隐学紫微斗数.md",
+      "bookTitle": "紫微白娘子喊你来龙隐学紫微斗数",
+      "bookSlug": "紫微白娘子喊你来龙隐学紫微斗数",
+      "noteFile": "紫微白娘子喊你来龙隐学紫微斗数.md",
+      "chapterCount": 1,
+      "totalChars": 156951,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 156948
+        }
+      ]
+    },
+    {
+      "bookFile": "紫微斗数 简体.md",
+      "bookTitle": "紫微斗数 简体",
+      "bookSlug": "紫微斗数-简体",
+      "noteFile": "紫微斗数-简体.md",
+      "chapterCount": 1,
+      "totalChars": 177805,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 177803
+        }
+      ]
+    },
+    {
+      "bookFile": "紫微斗数大全-令东来.md",
+      "bookTitle": "紫微斗数大全-令东来",
+      "bookSlug": "紫微斗数大全-令东来",
+      "noteFile": "紫微斗数大全-令东来.md",
+      "chapterCount": 20,
+      "totalChars": 537325,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 6250
+        },
+        {
+          "index": 2,
+          "title": "第一章：紫微斗数的概念",
+          "charCount": 1014
+        },
+        {
+          "index": 3,
+          "title": "第二章：紫微斗数与《易经》",
+          "charCount": 1715
+        },
+        {
+          "index": 4,
+          "title": "第三章：紫微斗数的算命方法",
+          "charCount": 3130
+        },
+        {
+          "index": 5,
+          "title": "第五章：十四正曜通论",
+          "charCount": 104403
+        },
+        {
+          "index": 6,
+          "title": "第六章：六吉星",
+          "charCount": 12210
+        },
+        {
+          "index": 7,
+          "title": "第七章：六煞星",
+          "charCount": 7042
+        },
+        {
+          "index": 8,
+          "title": "第八章：副曜、杂曜",
+          "charCount": 6541
+        },
+        {
+          "index": 9,
+          "title": "第九章：笑谈阴阳五行",
+          "charCount": 5045
+        },
+        {
+          "index": 10,
+          "title": "第十章：大限、流年、流月、流日的断法",
+          "charCount": 1841
+        },
+        {
+          "index": 11,
+          "title": "第十一章：紫微斗数的基本组合、基本变化",
+          "charCount": 6454
+        },
+        {
+          "index": 12,
+          "title": "第十二章：人事宫位与地支宫位",
+          "charCount": 2900
+        },
+        {
+          "index": 13,
+          "title": "第十三章：紫微斗数看财运",
+          "charCount": 3367
+        },
+        {
+          "index": 14,
+          "title": "第十四章：紫微斗数看学历",
+          "charCount": 1911
+        },
+        {
+          "index": 15,
+          "title": "第十五章：紫微斗数看生男生女",
+          "charCount": 1457
+        },
+        {
+          "index": 16,
+          "title": "第十六章：紫微斗数姓名学",
+          "charCount": 3792
+        },
+        {
+          "index": 17,
+          "title": "第十七章：六十星系",
+          "charCount": 291286
+        },
+        {
+          "index": 18,
+          "title": "第十九章：禄权科忌四化",
+          "charCount": 4634
+        },
+        {
+          "index": 19,
+          "title": "第十八章：紫微斗数实例解析",
+          "charCount": 19037
+        },
+        {
+          "index": 20,
+          "title": "第十九章：面相学基础知识",
+          "charCount": 52936
+        }
+      ]
+    },
+    {
+      "bookFile": "紫微斗数光明.md",
+      "bookTitle": "紫微斗数光明",
+      "bookSlug": "紫微斗数光明",
+      "noteFile": "紫微斗数光明.md",
+      "chapterCount": 1,
+      "totalChars": 51403,
+      "chapters": [
+        {
+          "index": 1,
+          "title": "前言与导论",
+          "charCount": 51401
+        }
+      ]
+    }
+  ]
+}

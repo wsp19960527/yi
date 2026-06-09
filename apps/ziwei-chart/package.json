@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "pnpm --filter @ziweidoushu/interpretation build",
     "build": "run-p type-check \"build-only {@}\" --",
+    "prebuild": "pnpm --filter @ziweidoushu/interpretation build",
     "preview": "vite preview",
     "build-only": "vite build",
     "type-check": "vue-tsc --build"
@@ -13,6 +15,7 @@
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
     "@ziweidoushu/core": "workspace:*",
+    "@ziweidoushu/interpretation": "workspace:*",
     "element-plus": "^2.13.6",
     "lunar-javascript": "^1.7.7",
     "pinia": "^3.0.4",

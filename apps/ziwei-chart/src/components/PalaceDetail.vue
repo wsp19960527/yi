@@ -8,6 +8,17 @@
     destroy-on-close
   >
     <div v-if="palace" class="palace-detail">
+      <div v-if="palaceInterpretation" class="detail-section interp-block">
+        <h4>宫位解读</h4>
+        <p class="interp-summary">{{ palaceInterpretation.summary }}</p>
+        <div v-for="section in palaceInterpretation.sections" :key="section.title" class="interp-sub">
+          <p class="interp-sub-title">{{ section.title }}</p>
+          <ul class="interp-list">
+            <li v-for="(bullet, i) in section.bullets" :key="i">{{ bullet }}</li>
+          </ul>
+        </div>
+      </div>
+
       <div v-if="palace.decadal" class="detail-section">
         <h4>大限</h4>
         <p>{{ palace.decadal.range[0] }} – {{ palace.decadal.range[1] }} 岁</p>
@@ -80,11 +91,14 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { getBrightnessLabel, type Palace, type Brightness, type Mutagen, type Star } from '@ziweidoushu/core'
+import { getBrightnessLabel, type Chart, type Palace, type Brightness, type Mutagen, type Star } from '@ziweidoushu/core'
+import { interpretPalace, type SchoolId } from '@ziweidoushu/interpretation'
 
 const props = defineProps<{
   modelValue: boolean
   palace: Palace | null
+  chart: Chart | null
+  interpretSchool?: SchoolId
 }>()
 
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
@@ -92,6 +106,13 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 const visible = computed({
   get: () => props.modelValue,
   set: (value) => emit('update:modelValue', value)
+})
+
+const palaceInterpretation = computed(() => {
+  if (!props.chart || !props.palace) return null
+  return interpretPalace(props.chart, props.palace.index, {
+    school: props.interpretSchool ?? 'sanhe'
+  })
 })
 
 const dialogTitle = computed(() => {
@@ -247,6 +268,39 @@ const getStarClass = (star: Star) => {
 .brightness-wang { color: var(--color-star-wang); border-color: rgba(245, 158, 11, 0.3); }
 .mutagen-lu { border-color: rgba(251, 191, 36, 0.35); }
 .mutagen-ji { border-color: rgba(248, 113, 113, 0.35); }
+
+.interp-block {
+  padding: var(--space-3);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.interp-summary {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.interp-sub {
+  margin-top: var(--space-2);
+}
+
+.interp-sub-title {
+  margin: 0 0 4px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.interp-list {
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
 </style>
 
 <style>

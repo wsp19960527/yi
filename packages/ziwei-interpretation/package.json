@@ -1,0 +1,34 @@
+{
+  "name": "@ziweidoushu/interpretation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b --force",
+    "test": "vitest run",
+    "type-check": "tsc -p tsconfig.json --noEmit && tsc -p scripts/tsconfig.json --noEmit",
+    "extract:books": "tsx scripts/extract-from-books.ts",
+    "extract:profiles": "tsx scripts/extract-star-profiles.ts",
+    "synthesize:profiles": "tsx scripts/synthesize-profiles.ts",
+    "build:profiles": "pnpm extract:profiles && pnpm synthesize:profiles",
+    "build:rag": "tsx scripts/build-rag-index.ts",
+    "rag:eval": "tsx scripts/rag-eval.ts",
+    "generate:book-notes": "tsx scripts/generate-book-notes.ts"
+  },
+  "dependencies": {
+    "@ziweidoushu/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.19.0"
+  }
+}

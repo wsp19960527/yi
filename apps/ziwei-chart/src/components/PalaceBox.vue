@@ -24,7 +24,16 @@
           class="major-star-row"
           :class="getStarClass(star)"
         >
-          <span class="star-name">{{ star.name }}</span>
+          <PalaceHintTooltip
+            v-if="getStarHint(star.name)"
+            :title="getStarHint(star.name)!.title"
+            :text="getStarHint(star.name)!.text"
+            :source="getStarHint(star.name)!.source"
+            trigger-class="star-name hint-trigger"
+          >
+            {{ star.name }}
+          </PalaceHintTooltip>
+          <span v-else class="star-name">{{ star.name }}</span>
           <span v-if="getStarBrightnessLabel(star)" class="star-brightness">
             {{ getStarBrightnessLabel(star) }}
           </span>
@@ -39,16 +48,30 @@
         <span v-if="!palace.majorStars.length" class="no-star">—</span>
       </div>
 
-      <div class="adj-stars-col" aria-hidden="true">
-        <span v-for="star in palace.adjectiveStars" :key="star.name" class="adj-star">
+      <div class="adj-stars-col">
+        <PalaceHintTooltip
+          v-for="star in palace.adjectiveStars"
+          :key="star.name"
+          :title="getStarHint(star.name)?.title ?? star.name"
+          :text="getStarHint(star.name)?.text ?? '暂无星情介绍'"
+          :source="getStarHint(star.name)?.source"
+          trigger-class="adj-star hint-trigger"
+        >
           {{ star.name }}
-        </span>
+        </PalaceHintTooltip>
       </div>
 
-      <div class="minor-stars-col" aria-hidden="true">
-        <span v-for="star in palace.minorStars" :key="star.name" class="minor-star">
+      <div class="minor-stars-col">
+        <PalaceHintTooltip
+          v-for="star in palace.minorStars"
+          :key="star.name"
+          :title="getStarHint(star.name)?.title ?? star.name"
+          :text="getStarHint(star.name)?.text ?? '暂无星情介绍'"
+          :source="getStarHint(star.name)?.source"
+          trigger-class="minor-star hint-trigger"
+        >
           {{ star.name }}
-        </span>
+        </PalaceHintTooltip>
       </div>
     </div>
 
@@ -65,7 +88,16 @@
           <span class="changsheng">{{ palace.changsheng12 }}</span>
         </div>
         <div class="name-row">
-          <span class="palace-name">{{ displayPalaceName }}</span>
+          <PalaceHintTooltip
+            v-if="palaceHint"
+            :title="palaceHint.title"
+            :text="palaceHint.text"
+            :source="palaceHint.source"
+            trigger-class="palace-name hint-trigger"
+          >
+            {{ displayPalaceName }}
+          </PalaceHintTooltip>
+          <span v-else class="palace-name">{{ displayPalaceName }}</span>
           <span v-if="palace.isSoulPalace" class="marker soul">命</span>
           <span v-if="palace.isBodyPalace" class="marker body">身</span>
         </div>
@@ -89,10 +121,34 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { getBrightnessLabel, type Palace, type Star, type Mutagen, type Branch, type Stem } from '@ziweidoushu/core'
+import {
+  getBrightnessLabel,
+  getMajorStarProperties,
+  type Palace,
+  type Star,
+  type Mutagen,
+  type Branch,
+  type Stem,
+  type Chart,
+} from '@ziweidoushu/core'
+import {
+  buildStarProfileView,
+  buildPalaceProfileView,
+  formatStarProfileForTooltip,
+  formatPalaceProfileForTooltip,
+  isCatalogStar,
+} from '@ziweidoushu/interpretation'
+import PalaceHintTooltip from './PalaceHintTooltip.vue'
+
+interface StarHint {
+  title: string
+  text: string
+  source?: string
+}
 
 const props = defineProps<{
   palace?: Palace
+  chart?: Chart
   isSelected: boolean
   isSanfang: boolean
   isDuigong: boolean
@@ -101,6 +157,46 @@ const props = defineProps<{
 }>()
 
 defineEmits<{ click: []; hover: []; leave: [event: MouseEvent] }>()
+
+const starHintMap = computed(() => {
+  const map = new Map<string, StarHint>()
+  if (!props.palace) return map
+
+  const names = new Set<string>()
+  for (const star of [
+    ...props.palace.majorStars,
+    ...props.palace.minorStars,
+    ...props.palace.adjectiveStars,
+  ]) {
+    names.add(star.name)
+  }
+
+  for (const name of names) {
+    if (isCatalogStar(name)) {
+      const view = buildStarProfileView(name, props.palace.name)
+      if (view) {
+        map.set(name, formatStarProfileForTooltip(view))
+        continue
+      }
+    }
+    const core = getMajorStarProperties(name)
+    if (core?.function) {
+      map.set(name, { title: name, text: core.function })
+    }
+  }
+  return map
+})
+
+function getStarHint(starName: string): StarHint | undefined {
+  return starHintMap.value.get(starName)
+}
+
+const palaceHint = computed((): StarHint | null => {
+  if (!props.palace) return null
+  const view = buildPalaceProfileView(props.palace.name)
+  if (view) return formatPalaceProfileForTooltip(view)
+  return null
+})
 
 const isFlowYearPalace = computed(
   () => !!props.flowYearBranch && props.palace?.branch === props.flowYearBranch
@@ -217,6 +313,38 @@ const getStarClass = (star: Star) => {
   line-height: 1.15;
 }
 
+.hint-trigger {
+  cursor: help;
+}
+
+.hint-trigger.adj-star {
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.hint-trigger.minor-star {
+  font-size: 10px;
+  line-height: 1.25;
+  color: #94a3b8;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.hint-trigger.palace-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f472b6;
+  line-height: 1.1;
+}
+
+.hint-trigger.star-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e879a8;
+}
+
 .star-name {
   font-size: 13px;
   font-weight: 600;
@@ -247,11 +375,16 @@ const getStarClass = (star: Star) => {
 .mutagen-ke { background: #16a34a; color: #fff; }
 .mutagen-ji { background: #1f2937; color: #fca5a5; border: 1px solid #ef4444; }
 
-.brightness-miao .star-name { color: var(--color-star-miao); }
-.brightness-wang .star-name { color: var(--color-star-wang); }
-.brightness-li .star-name { color: var(--color-star-li); }
-.brightness-xian .star-name { color: var(--color-star-xian); }
-.brightness-ji .star-name { color: var(--color-star-ji); }
+.brightness-miao .star-name,
+.brightness-miao .hint-trigger.star-name { color: var(--color-star-miao); }
+.brightness-wang .star-name,
+.brightness-wang .hint-trigger.star-name { color: var(--color-star-wang); }
+.brightness-li .star-name,
+.brightness-li .hint-trigger.star-name { color: var(--color-star-li); }
+.brightness-xian .star-name,
+.brightness-xian .hint-trigger.star-name { color: var(--color-star-xian); }
+.brightness-ji .star-name,
+.brightness-ji .hint-trigger.star-name { color: var(--color-star-ji); }
 
 .no-star {
   color: var(--color-text-muted);
@@ -431,5 +564,45 @@ const getStarClass = (star: Star) => {
   letter-spacing: 2px;
   line-height: 1;
   padding-bottom: 2px;
+}
+</style>
+
+<style>
+.palace-hint-popper.el-popper {
+  max-width: 300px;
+  padding: 0;
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  background: rgba(15, 23, 42, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.palace-hint-popper .el-popper__arrow::before {
+  background: rgba(15, 23, 42, 0.96);
+  border-color: rgba(244, 114, 182, 0.35);
+}
+
+.hint-panel {
+  padding: 10px 12px;
+}
+
+.hint-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f9a8d4;
+  margin-bottom: 6px;
+}
+
+.hint-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #e2e8f0;
+  white-space: pre-line;
+}
+
+.hint-source {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #94a3b8;
 }
 </style>

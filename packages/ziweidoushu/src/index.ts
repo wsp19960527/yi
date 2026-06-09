@@ -171,6 +171,20 @@ export {
   getBrightnessLabel
 } from './core/brightness';
 
+export {
+  sanfangIndices,
+  oppositeIndex,
+  jiaGongIndices,
+  relationOf
+} from './core/relations';
+
+export {
+  mapYearStemTransformations as getStemTransforms,
+  type TransformSet
+} from './core/transform';
+
+export { getMajorStarProperties } from './core/star/properties';
+
 /**
  * 计算命盘
  * 
