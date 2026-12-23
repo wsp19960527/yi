@@ -13,7 +13,7 @@
   /* 边框 */
   --color-border: #2a3142;
   --color-border-subtle: #222733;
-  --color-border-focus: #c9a227;
+  --color-border-focus: #a78bfa;
 
   /* 文字 */
   --color-text: #e8e4dc;
@@ -21,11 +21,11 @@
   --color-text-muted: #6b7280;
   --color-text-inverse: #0a0c10;
 
-  /* 品牌 / 强调 — 金色调（命理传统） */
-  --color-primary: #c9a227;
-  --color-primary-hover: #dbb84a;
-  --color-primary-muted: rgba(201, 162, 39, 0.12);
-  --color-primary-border: rgba(201, 162, 39, 0.35);
+  /* 品牌 / 强调 — 紫色调 */
+  --color-primary: #a78bfa;
+  --color-primary-hover: #c4b5fd;
+  --color-primary-muted: rgba(167, 139, 250, 0.12);
+  --color-primary-border: rgba(167, 139, 250, 0.35);
 
   /* 语义色 */
   --color-accent-purple: #9d7cd8;
@@ -80,7 +80,7 @@
   /* 布局 */
   --sidebar-width: 340px;
   --header-height: 56px;
-  --focus-ring: 0 0 0 3px rgba(201, 162, 39, 0.35);
+  --focus-ring: 0 0 0 3px rgba(167, 139, 250, 0.35);
 
   color-scheme: dark;
 }

@@ -98,7 +98,7 @@ const handlePalaceClick = (palace: Palace) => {
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201, 162, 39, 0.08), transparent),
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(167, 139, 250, 0.08), transparent),
     var(--color-bg-base);
 }
 
